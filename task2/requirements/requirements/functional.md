@@ -1,49 +1,138 @@
 # MealSwipe — Functional Requirements (Task 7)
 
-1. **FR-01 — User registration and authentication (Core).** The system shall allow a user to register an account with unique credentials, sign in to establish an authenticated session, and sign out. Access to user-specific profiles, swipe sessions, saved plans, history, and shopping lists shall be restricted to the authenticated owner, and invalid or duplicate credentials shall be rejected with clear error feedback.
+Specified according to IEEE Std 830-1998, section 3.2 (organized by feature). Each requirement has a unique ID, a priority (*Core* = minimum deliverable, *Extension* = PIBA weeks 8–10), and a trace (*Trace:* use cases · goal model elements · stakeholders) to the use cases ([use-case-diagram.md](../models/use-case-diagram.md)), the goal model ([goal-model.md](../models/goal-model.md)), and the stakeholders. Goal model IDs (G-nn, QG-nn, T-nn) are the provisional IDs defined in section 1.3 of [traceability-matrix.md](../traceability/traceability-matrix.md), which also lists all change requests (I-nn). Requirements without a goal or use case are tracked there as open issues.
 
-2. **FR-02 — Profile (Core).** The system shall save, display, and update the authenticated user's dietary exclusions (from the supported allergen and diet set; medical diets are out of scope) and default nutritional goals (calorie and protein targets), and restore them in later sessions for the same user.
+**ID convention:** Requirements that were split keep their original number with a sub-ID (FR-01.1, FR-01.2, …), so references to the original group (for example "FR-01" in the NFRs) still apply. Retired IDs are not reused.
 
-3. **FR-03 — Planning inputs (Core).** The system shall accept a positive integer number of meals X (1–14), positive integer servings S (1–10, default 1), an optional positive cooking-time maximum, optional positive calorie/protein targets (defaulting from saved profile nutritional goals when set), and an optional non-negative EUR budget. Nutrient targets apply per person across the X meals.
+## Terms
 
-4. **FR-04 — Input validation (Core).** The system shall reject non-numeric, non-finite, or out-of-range inputs, identify the affected field and permitted values, and retain the last valid saved state.
+| Term | Meaning |
+|---|---|
+| Recipe | A catalog entry with ingredients, instructions, nutrition, and prices. Used for the domain object throughout. |
+| Dish card | The presentation of one recipe during discovery that the user likes or dislikes. |
+| Meal | One of the X slots in a meal plan, filled by one recipe. |
+| Coarse question | A yes/no question about a recipe attribute (for example "Noodles today?"), asked before dish cards. |
+| Dietary exclusions | The profile settings diet type, excluded allergens, and excluded ingredients (FR-02.1). |
+| Hard constraints | Dietary exclusions, the active cooking-time maximum, and an active budget. They are never relaxed automatically. |
+| Eligible recipe | A recipe that satisfies all hard constraints with complete metadata (FR-06). |
+| Health evaluation | The comparison of a recipe's or plan's calories and protein with the active targets (FR-12, FR-13). |
 
-5. **FR-05 — Catalog import (Core).** The system shall import recipes through catalog adapters with unique IDs, names, instructions, servings, cooking times, ingredients/quantities/units, preference attributes/tags, dietary/allergen metadata, per-serving calories/protein, EUR ingredient unit prices, and source/license attribution metadata, reporting records with missing required fields or invalid values. Missing ingredient prices shall be reported without preventing recipe browsing, but recipes with incomplete pricing shall not claim budget compliance or a complete cost total.
+---
 
-6. **FR-06 — Hard filtering (Core).** The system shall exclude recipes violating saved dietary exclusions or the entered cooking-time maximum before selecting questions, showing dishes, or generating plans. Missing or contradictory metadata needed to verify an exclusion shall make the recipe ineligible; preferences, gamification, and evaluator output shall not override exclusions.
+## 1. Accounts and profile
 
-7. **FR-07 — Recipe presentation (Core).** The system shall show each recommended dish's name, cooking time, per-serving nutrition, estimated per-serving cost (or a missing-price notice), health evaluation, and required source attribution, with ingredients and instructions available in its details. When an asynchronous LLM evaluator is enabled, the dish card shall render immediately with a loading indicator or rule-based baseline and update once the LLM result arrives.
+**FR-01.1 — Register account (Core).** The system shall let a user register with an e-mail address that is not yet registered and a password of at least 10 characters. A duplicate e-mail address or an invalid password shall be rejected with a message that names the field and the reason.
+*Trace:* UC-01b · – (no goal yet, I-10) · EU, REG
 
-8. **FR-08 — Session decisions (Core).** The system shall record coarse-question answers and recipe likes/dislikes in the current user's session; right means yes/like and left means no/dislike. A decided recipe shall not reappear as undecided in that session.
+**FR-01.2 — Sign in (Core).** The system shall let a registered user sign in with e-mail address and password and establish an authenticated session. A wrong combination shall be rejected without revealing which of the two was wrong.
+*Trace:* UC-01a · – (no goal yet, I-10) · EU, REG
 
-9. **FR-09 — No remaining choices (Core).** The system shall explain when no candidates or undecided dishes remain and offer answer revision, explicit constraint changes, or a new session, without silently relaxing exclusions or repeating dishes.
+**FR-01.3 — Sign out (Core).** The system shall let a signed-in user sign out. Afterwards, requests with that session shall be treated as unauthenticated.
+*Trace:* UC-01 · – (no goal yet, I-10) · EU, REG
 
-10. **FR-10 — Changed inputs (Core).** The system shall recompute the candidate pool and affected evaluations after a coarse-question answer, dietary exclusion, profile nutritional goal, or planning input changes, before presenting the next question/dish or generating a plan. Saved plans shall retain their original settings.
+**FR-01.4 — Owner-only access (Core).** The system shall allow access to a user's profile, swipe sessions, saved plans, plan history, shopping lists, and gamification progress only to that authenticated user.
+*Trace:* UC-01 · – (no goal yet, I-10) · EU, HC, DR, REG
 
-11. **FR-11 — Adaptive preference discovery (Core).** The system shall offer coarse questions before dish swiping, selecting unanswered catalog attributes that distinguish the remaining candidates. Yes shall retain matching recipes and no shall retain non-matching recipes (recipes missing the queried attribute shall not count as matches). The user shall be able to revise answers or switch to dishes at any time. When no distinguishing question remains, the system shall offer the remaining dishes or the FR-09 explanation.
+**FR-01.5 — Delete account (Core).** After an explicit confirmation, the system shall delete the authenticated user's account together with the profile, swipe sessions, saved plans, shopping lists, and gamification progress. The deleted credentials shall no longer allow signing in.
+*Trace:* UC-02 · – (no goal yet, I-10) · REG
 
-12. **FR-12 — Rule-based health evaluation (Core).** The system shall compare per-serving calories/protein with each active per-meal target (entered plan target divided by X, or saved profile per-meal target when no plan target is entered) and display actual values, comparison targets, and an explanation. It shall classify values with relative deviation <= 10% as within target and others as below/above target; without active targets it shall display nutrition without claiming target fit.
+**FR-02.1 — Dietary exclusions (Core).** The system shall save, display, and update the user's dietary exclusions: one diet type (no restriction, vegetarian, vegan), any subset of the 14 allergen groups of EU Regulation 1169/2011 Annex II, and any number of catalog ingredients. They shall be restored in later sessions. Medical diets are out of scope.
+*Trace:* UC-02, UC-02-1 · T-01 · DR
 
-13. **FR-13 — LLM evaluation (Extension).** The system shall support an LLM evaluator sharing the health-evaluator interface and UI result fields to produce personalized explanations, without allowing it to change catalog nutrition, deterministic FR-12 classifications, hard constraints, or plan arithmetic.
+**FR-02.2 — Profile defaults (Core).** The system shall save, display, and update the user's default per-meal calorie and protein targets and a default cooking-time maximum, all optional, and restore them in later sessions.
+*Trace:* UC-02, UC-02-1, UC-02-2 · QG-03, T-01 · HC
 
-14. **FR-14 — AI fallback (Extension, required with FR-13).** The system shall return a rule-based evaluation on timeout, unavailability, rejected requests, or invalid LLM results, identify its source, and allow discovery/planning to continue.
+## 2. Planning inputs
 
-15. **FR-15 — Meal-plan generation (Core).** The system shall generate exactly X distinct currently eligible liked recipes from the current preference pool, with S servings, enforcing any entered EUR budget (excluding recipes with missing prices when a budget is active). Core generation shall work without an LLM.
+**FR-03 — Planning inputs and validation (Core).** The system shall accept the following inputs for a new meal planning:
+- number of meals X, a whole number from 1 to 14;
+- servings S, a whole number from 1 to 10, default 1;
+- optionally a cooking-time maximum in whole minutes greater than 0, defaulting to the profile value (FR-02.2);
+- optionally calorie and protein targets per person for the whole plan, positive numbers, defaulting to X times the profile per-meal targets;
+- optionally a budget in EUR, at least 0, with at most two decimals.
 
-16. **FR-16 — Plan ranking (Core).** The system shall rank evaluated compliant plans by: (1) lowest mean relative absolute deviation from active nutrient targets (zero if none), (2) lowest estimated total plan cost, (3) fewest occurrences of recipes from the user's saved plan history, and (4) lowest total cooking time, with ties broken by ascending lexicographic comparison of sorted recipe-ID lists. Hard constraints (dietary exclusions, cooking-time maximum, and active budget) shall take precedence over ranking.
+An input that is not a number, not finite, or out of range shall be rejected with a message naming the field and the permitted values, and the last valid values shall be kept. *(Merges former FR-04, I-01.)*
+*Trace:* UC-03, UC-02-1 · G-03, T-01 · EU, HC, BC
 
-17. **FR-17 — Unfulfilled plan request (Core).** The system shall identify the detected shortfall or conflicting constraints when no compliant X-meal plan is found and offer further discovery or explicit input changes. A bounded search failure shall not be presented as proof that no compliant plan exists.
+**FR-04 — Retired.** Merged into FR-03 in iteration 1 (I-01).
 
-18. **FR-18 — Plan summary (Core).** The system shall display selected recipes, servings, cooking times, per-person calorie/protein totals across the plan, and the estimated total plan cost (or a missing-price notice).
+## 3. Recipe catalog
 
-19. **FR-19 — Target deviations (Core).** The system shall show each active nutrient target's actual plan total, deviation, and whether it is within <= 10% of the target; unmet nutritional goals shall not silently relax dietary, time, or budget constraints.
+**FR-05.1 — Recipe import (Core).** The system shall import recipes through catalog adapters. Required fields per recipe: unique ID, name, instructions, servings, cooking time, ingredient lines (ingredient, quantity, unit), diet type tags, allergen declarations, per-serving calories and protein, and source and licence attribution. Optional fields: preference attributes (for example "pasta", "spicy"). A record with a missing required field or an invalid value shall be rejected and reported with its ID and the field.
+*Trace:* UC-04 (actor Recipe catalog) · – (no goal yet, I-10) · EXT, DEV
 
-20. **FR-20 — Shopping-list aggregation (Core).** The system shall derive an ingredient list from the plan, scale each recipe's quantities by S divided by its original servings, and combine identical ingredients with the same unit (including countable units) or compatible metric units (g/kg, ml/l), displaying names, total quantities, and units.
+**FR-05.2 — Ingredient prices (Core).** The system shall import catalog prices in EUR per unit of an ingredient. A missing price shall be reported but shall not prevent the import or the display of the recipe. A recipe with a missing ingredient price shall be marked as incompletely priced.
+*Trace:* UC-04 (actor Recipe catalog) · – (no goal yet, I-10) · EXT, BC
 
-21. **FR-21 — Shopping-list pricing (Core).** The system shall calculate ingredient costs using one snapshot of catalog EUR unit prices, round each aggregated line half-up to cents, and sum the lines for shopping-list total, plan cost, and budget checks. It shall label costs as estimates and report missing prices without displaying a complete total or claiming budget compliance.
+## 4. Discovery
 
-22. **FR-22 — Plan history (Core).** The system shall save generated plans (including their shopping list and price snapshot) on user request and use that user's saved recipe history for variety ranking under FR-16.
+**FR-06 — Hard filtering (Core).** Before selecting questions, showing dish cards, or generating plans, the system shall exclude every recipe that violates the dietary exclusions (FR-02.1) or the active cooking-time maximum (FR-03). A recipe whose metadata is missing or contradictory for an active exclusion shall be treated as not eligible. Preferences, gamification, and evaluator output shall not override this.
+*Trace:* UC-02-1, UC-04-1 · T-01 · DR
 
-23. **FR-23 — Reopen plans (Core).** The system shall reopen the authenticated user's saved plans with their original recipes, servings, settings, nutrition, shopping list, and price snapshot.
+**FR-07.1 — Dish card (Core).** For each recipe in discovery, the system shall show the name, cooking time, per-serving calories and protein, the estimated per-serving cost (or a missing-price notice), the declared allergens, the health evaluation, and the required source attribution.
+*Trace:* UC-04, UC-04-3, UC-05 · QG-01 · EU, HC, BC, DR, EXT
 
-24. **FR-24 — Gamification (Extension).** The system shall track optional user engagement progress—such as planning streaks, distinct dishes tried, and goal-adherence milestones—derived from saved plans, display progress on user request, and allow disabling gamification without affecting core planning or overriding hard constraints.
+**FR-07.2 — Recipe details (Core).** On request, the system shall show a recipe's ingredients with quantities and units and its instructions.
+*Trace:* UC-04 · QG-01 · EU
+
+**FR-07.3 — Asynchronous evaluation display (Extension, with FR-13).** When the LLM evaluator is enabled, the system shall show the dish card immediately with the rule-based evaluation and replace it with the LLM result when that arrives.
+*Trace:* UC-04-3 · QG-01 · EU
+
+**FR-08 — Session decisions (Core).** The system shall record the user's coarse-question answers and recipe likes/dislikes in the current session. A right swipe or the yes/like control means yes/like; a left swipe or the no/dislike control means no/dislike. A decided recipe shall not be shown again as undecided in that session.
+*Trace:* UC-04 · QG-01, T-01 · EU
+
+**FR-09 — No remaining choices (Core).** When no candidate or no undecided recipe remains, the system shall say so and offer to revise answers, change planning inputs or exclusions, or start a new session. It shall not relax hard constraints and shall not repeat decided recipes.
+*Trace:* UC-04 · QG-01 · EU, DR
+
+**FR-10 — Changed inputs (Core).** After a coarse-question answer, a dietary exclusion, a profile default, or a planning input changes, the system shall recompute the candidate pool and the affected health evaluations before the next question, dish card, or plan. Saved plans shall keep their original settings.
+*Trace:* UC-02, UC-04 · – (no goal yet, I-10) · EU
+
+**FR-11 — Coarse questions (Core).** Before dish cards, the system shall ask coarse yes/no questions about preference attributes of the candidate recipes. After "yes", only candidates with the attribute shall remain; after "no", candidates with the attribute shall be removed. Recipes without the attribute count as not having it. The system shall not ask a question whose answer cannot change the candidate pool. The user shall be able to revise any answer and to switch to dish cards at any time. When no question can change the pool, the system shall switch to dish cards (or FR-09). *(Algorithm details removed, I-02. Kept Core despite the PIBA schedule, I-31.)*
+*Trace:* UC-04, UC-04-1 · QG-01, QG-02, T-01 · EU
+
+## 5. Health evaluation
+
+**FR-12 — Rule-based health evaluation (Core).** The system shall compare a recipe's per-serving calories and protein with each active per-meal target: the plan target divided by X, or the profile per-meal target when no plan target is set. It shall show the actual value, the target, the classification, and a short explanation. A value within 10 % relative deviation (≤ 10 %) shall be classified *within target*, otherwise *below* or *above target*. Without an active target, the system shall show the nutrition values without a classification.
+*Trace:* UC-04-3 · QG-03 · HC, NUT
+
+**FR-13 — LLM health explanation (Extension).** The system shall support an LLM evaluator behind the same evaluator interface as FR-12. It shall add a natural-language explanation based on the per-serving values and the active targets. It shall not change catalog nutrition values, FR-12 classifications, hard constraints, or plan calculations.
+*Trace:* UC-04-3 · QG-03 · HC, NUT, EXT
+
+**FR-14 — AI fallback (Extension, required with FR-13).** When the LLM times out, is unavailable, rejects the request, or returns an invalid result, the system shall show the rule-based evaluation. Every evaluation shall be labelled with its source: "rule-based", "AI-generated", or "rule-based (AI unavailable)". Discovery and planning shall not depend on the LLM.
+*Trace:* UC-04-3 · – (no goal yet, I-10) · EU, DEV
+
+## 6. Meal plan
+
+**FR-15 — Meal-plan generation (Core).** On request, the system shall generate a plan of exactly X distinct recipes, each liked in the current session and still eligible, with S servings each. With an active budget, the plan's estimated total cost shall not exceed it, and incompletely priced recipes shall not be used. Generation shall work without an LLM.
+*Trace:* UC-04-2, UC-05 (conflict, I-22) · G-03, T-03 · EU, BC
+
+**FR-16 — Plan ranking (Core).** Among the plans that satisfy all hard constraints, the system shall choose by these criteria in order: (1) lowest mean relative absolute deviation from the active nutrient targets (0 if none are active), (2) lowest estimated total cost, (3) fewest recipes that occur in the user's saved plans, (4) lowest total cooking time. A remaining tie shall be broken by the lexicographically smallest sorted list of recipe IDs. *(Order kept for verifiability; I-03 not applied, to discuss.)*
+*Trace:* UC-04-2, UC-04-4 · QG-03, T-03 · HC, BC, DR
+
+**FR-17 — Unfulfilled plan request (Core).** When no compliant plan is found, the system shall name the detected cause (for example fewer eligible liked recipes than X, or a budget below the cheapest plan found) and offer further discovery or changing the inputs. It shall not state that no compliant plan exists unless all combinations were checked.
+*Trace:* UC-04 · G-03 · EU
+
+**FR-18 — Plan summary (Core).** The system shall show the plan's recipes, servings, cooking times, calorie and protein totals per person, and the estimated total cost (or a missing-price notice).
+*Trace:* UC-05 · G-03, QG-02 · EU, HC, BC
+
+**FR-19 — Target deviations (Core).** For each active nutrient target, the system shall show the plan total, the deviation, and whether it is within 10 % (≤ 10 %). Unmet nutrient targets shall not relax hard constraints.
+*Trace:* – · QG-03 · HC
+
+## 7. Shopping list
+
+**FR-20 — Shopping-list aggregation (Core).** The system shall derive the shopping list from the plan. Each recipe's quantities shall be scaled by S divided by the recipe's original servings. Identical ingredients with the same unit, or with compatible metric units (g/kg, ml/l), shall be combined into one line with name, total quantity, and unit.
+*Trace:* UC-05, UC-06 · G-02, T-04 · EU
+
+**FR-21 — Shopping-list pricing (Core).** The system shall price each list line with one snapshot of the catalog unit prices, round each line half-up to whole cents, and use the sum of the lines as shopping-list total, plan cost, and for the budget check. Costs shall be labelled as estimates. With a missing price, the system shall show a missing-price notice instead of a total and make no budget claim. *(Rounding kept because NFR-13 depends on it; I-04 not applied, to discuss.)*
+*Trace:* UC-05, UC-06 · G-02, T-04 · BC, EU
+
+## 8. History and engagement
+
+**FR-22 — Save plan (Core).** On request, the system shall save the generated plan with its shopping list and price snapshot to the user's history. The recipes in saved plans are used for the variety criterion of FR-16.
+*Trace:* UC-04-4, UC-07 · QG-03 · EU, HC
+
+**FR-23 — Reopen plans (Core).** The system shall reopen the user's saved plans with their original recipes, servings, settings, nutrition values, shopping list, and price snapshot.
+*Trace:* UC-07 · – (no goal yet, I-10) · EU
+
+**FR-24 — Gamification (Extension).** From the saved plans, the system shall compute and, on request, show: the planning streak (consecutive calendar weeks with at least one saved plan), the number of distinct recipes in saved plans, and the number of saved plans whose active targets were all met within 10 %. The user shall be able to turn gamification off without affecting planning or hard constraints.
+*Trace:* UC-07 · – (no goal yet, I-10) · MKT
