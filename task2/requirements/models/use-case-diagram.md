@@ -55,3 +55,22 @@ mealPref -- rc
 viewList -- sm
 healthEval -- "Optional" -- llm
 ```
+
+## List of use cases (incl. IDs)
+|ID|Use case|
+|--|--------|
+|UC-01|Authorize|
+|UC-01a|Login|
+|UC-01b|Register new account|
+|UC-02|Update user profile|
+|UC-02-1|Set hard filter values|
+|UC-02-2|Set user data|
+|UC-03|Start new meal planning|
+|UC-04|Enter meal preferences|
+|UC-04-1|Find matching meals|
+|UC-04-2|Rank meals|
+|UC-04-3|Evaluate recipe health against diet|
+|UC-04-4|Ensure varying meal plan|
+|UC-05|Select actual meal(s) to shop for|
+|UC-06|View shopping list|
+|UC-07|View past planning/stats|
