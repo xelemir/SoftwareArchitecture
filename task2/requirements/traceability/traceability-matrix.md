@@ -37,16 +37,16 @@ Provisional IDs (I-29).
 
 | ID | Element (as named in goal model) | Type | Actor | Refinement / contribution in model |
 |---|---|---|---|---|
-| G-01 | Shopping planning | Goal | User | Root goal |
-| G-02 | Shopping list | Goal | User | AND-refines G-01; *helps* QG-02 |
-| G-03 | Meal plan | Goal | User | AND-refines G-02 and T-02 (I-29) |
+| G-01 | Meal plan | Goal | User | AND-refines G-02 and T-03 (I-29) |
+| G-02 | Shopping list | Goal | User | AND-refines G-03; *helps* QG-03 |
+| G-03 | Shopping planning | Goal | User | Root goal |
 | G-04 | Sell promoted items | Goal | Supermarket | Receives dependency "Item prices" |
 | QG-01 | Easy/Enjoyable meal selection | Quality | User | – |
-| QG-02 | Reduce meal planning time | Quality | User | – |
-| QG-03 | Provide varying/healthy meal plan | Quality | MealSwipe | – |
+| QG-02 | Provide varying/healthy meal plan | Quality | MealSwipe | – |
+| QG-03 | Reduce meal planning time | Quality | User | – |
 | T-01 | Enter preferences | Task | User | *helps* QG-01 |
-| T-02 | Select meals | Task | User | AND-refined by G-03 (I-29); *hurts* QG-02 |
-| T-03 | Create a meal plan | Task | MealSwipe | *makes* QG-03 |
+| T-02 | Create a meal plan | Task | MealSwipe | *makes* QG-02 |
+| T-03 | Select meals | Task | User | AND-refined by G-01 (I-29); *hurts* QG-03 |
 | T-04 | Create a shopping list | Task | MealSwipe | Depends on Supermarket for "Item prices" |
 
 ### 1.4 Use cases
@@ -91,7 +91,7 @@ Provisional IDs (I-29).
 | empty | no relationship (normal) |
 
 - The UC-01 column includes UC-01a and UC-01b.
-- AND-refinement ancestors are not repeated (G-03 → G-02 → G-01).
+- AND-refinement ancestors are not repeated (G-01 → G-02 → G-03).
 
 | Req | G-01 | G-02 | G-03 | G-04 | QG-01 | QG-02 | QG-03 | T-01 | T-02 | T-03 | T-04 | UC-01 | UC-02 | UC-02-1 | UC-02-2 | UC-03 | UC-04 | UC-04-1 | UC-04-2 | UC-04-3 | UC-04-4 | UC-05 | UC-06 | UC-07 | Goal? | UC? | Stakeholders | Issues |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -101,9 +101,9 @@ Provisional IDs (I-29).
 | **FR-01.4** |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ~ | EU, HC, DR, REG | I-10, I-33 |
 | **FR-01.5** |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ~ | REG | I-10, I-20 |
 | **FR-02.1** |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | DR | I-23, I-34 |
-| **FR-02.2** |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  | ✓ | ✓ | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | HC | I-23 |
-| **FR-03** |  |  | ✓ |  |  |  |  | ✓ |  |  |  |  | ~ | ~ |  | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, HC, BC | I-01, I-14, I-23, I-24 |
-| **FR-04** | | | | | | | | | | | | | | | | | | | | | | | | | – | – | – | retired, merged into FR-03 (I-01) |
+| **FR-02.2** |  |  |  |  |  | ✓ |  | ✓ |  |  |  |  | ✓ | ✓ | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | HC | I-23 |
+| **FR-03** | ✓ |  |  |  |  |  |  | ✓ |  |  |  |  | ~ | ~ |  | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, HC, BC | I-01, I-14, I-23, I-24 |
+| **FR-04** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | – | – | – | retired, merged into FR-03 (I-01) |
 | **FR-05.1** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ⚠ | ~ | EXT, DEV | I-10, I-21, I-26, I-33 |
 | **FR-05.2** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ⚠ | ~ | EXT, BC | I-10, I-26, I-33 |
 | **FR-06** |  |  |  |  |  |  |  | ~ |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  | ~ | ✓ | DR | I-11, I-23 |
@@ -113,22 +113,22 @@ Provisional IDs (I-29).
 | **FR-08** |  |  |  |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ✓ | ~ | EU | I-12 |
 | **FR-09** |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ~ | ✓ | EU, DR | – |
 | **FR-10** |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ~ |  |  |  |  |  |  |  | ⚠ | ✓ | EU | I-10 |
-| **FR-11** |  |  |  |  | ✓ | ✓ |  | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ | EU | I-02, I-12, I-21, I-31 |
-| **FR-12** |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | HC, NUT | – |
-| **FR-13** |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | HC, NUT, EXT | I-05, I-34 |
+| **FR-11** |  |  |  |  | ✓ |  | ✓ | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ | EU | I-02, I-12, I-21, I-31 |
+| **FR-12** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | HC, NUT | – |
+| **FR-13** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | HC, NUT, EXT | I-05, I-34 |
 | **FR-14** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ⚠ | ✓ | EU, DEV | I-05, I-10, I-34 |
-| **FR-15** |  |  | ✓ |  |  |  |  |  | ⚠ | ✓ |  |  |  |  |  |  |  |  | ~ |  |  | ⚠ |  |  | ✓ | ~ | EU, BC | I-11, I-22, I-34 |
-| **FR-16** |  |  |  |  |  |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  | ✓ |  | ✓ |  |  |  | ✓ | ✓ | HC, BC, DR | I-03, I-11 |
-| **FR-17** |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ✓ | ~ | EU | I-22 |
-| **FR-18** |  |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | EU, HC, BC | I-13, I-22 |
-| **FR-19** |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ⚠ | HC | I-13 |
+| **FR-15** | ✓ |  |  |  |  |  |  |  | ✓ | ⚠ |  |  |  |  |  |  |  |  | ~ |  |  | ⚠ |  |  | ✓ | ~ | EU, BC | I-11, I-22, I-34 |
+| **FR-16** |  |  |  |  |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ |  | ✓ |  |  |  | ✓ | ✓ | HC, BC, DR | I-03, I-11 |
+| **FR-17** | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ✓ | ~ | EU | I-22 |
+| **FR-18** | ✓ |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | EU, HC, BC | I-13, I-22 |
+| **FR-19** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ⚠ | HC | I-13 |
 | **FR-20** |  | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | I-24 |
 | **FR-21** |  | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | BC, EU | I-04, I-11, I-26 |
-| **FR-22** |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | EU, HC | I-15 |
+| **FR-22** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | EU, HC | I-15 |
 | **FR-23** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ⚠ | ✓ | EU | I-10 |
 | **FR-24** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ | ⚠ | ~ | MKT | I-06, I-10, I-34 |
-| **NFR-01** |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU | I-07 |
-| **NFR-02** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | I-07, I-22, I-35 |
+| **NFR-01** |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU | I-07 |
+| **NFR-02** |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | I-07, I-22, I-35 |
 | **NFR-03** |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  | ✓ |  |  | ⚠ | ✓ | EU, DEV | I-07, I-10 |
 | **NFR-04** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ⚠ | ✓ | EU, DEV | I-05, I-10 |
 | **NFR-05** |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ⚠ | ✓ | EU | I-10 |
@@ -137,14 +137,14 @@ Provisional IDs (I-29).
 | **NFR-08** |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ✓ | EU, REG | I-10, I-36 |
 | **NFR-09** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ⚠ | ✓ | DEV, PM | I-08, I-10 |
 | **NFR-10** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  | ⚠ | ~ | DEV, EXT | I-08, I-10 |
-| **NFR-11** |  |  |  |  | ✓ | ✓ |  |  |  |  |  | ✓ |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | – |
+| **NFR-11** |  |  |  |  | ✓ |  | ✓ |  |  |  |  | ✓ |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | – |
 | **NFR-12** |  |  |  |  | ✓ |  |  |  |  |  |  | ✓ | ✓ |  |  |  | ~ |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | I-09, I-25 |
-| **NFR-13** |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ |  | ✓ | ✓ | HC, BC, NUT | – |
+| **NFR-13** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ |  | ✓ | ✓ | HC, BC, NUT | – |
 | **NFR-14** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  | ⚠ | ✓ | DR | I-11 |
 | **NFR-15** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ⚠ | DEV, PM | I-10 |
 | **NFR-16** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ⚠ | ~ | EXT | I-10, I-21, I-36 |
 | **NFR-17** |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ✓ | EU, REG | I-10, I-36 |
-| **Σ traces** | 0 (via G-02) | **2** | **4** | ⚠ 0 | **9** | **5** | **7** | **6** | ⚠ 0 | **2** | **2** | **10** | **8** | **5** | **1** | **1** | **14** | **4** | **3** | **9** | **2** | **8** | **7** | **4** |  |  |  |  |
+| **Σ traces** | **4** | **2** | 0 (via G-02) | ⚠ 0 | **9** | **7** | **5** | **6** | **2** | ⚠ 0 | **2** | **10** | **8** | **5** | **1** | **1** | **14** | **4** | **3** | **9** | **2** | **8** | **7** | **4** |  |  |  |  |
 
 ## 3. Open issues
 
@@ -198,7 +198,7 @@ Provisional IDs (I-29).
 
 | ID | Issue | Where | Task | Fix |
 |---|---|---|---|---|
-| I-22 | User picks the meals vs. system generates X meals | UC-05, T-02 ↔ FR-15 – 18 | 6, 7 | Team decision, then align |
+| I-22 | User picks the meals vs. system generates X meals | UC-05, T-03 ↔ FR-15 – 18 | 6, 7 | Team decision, then align |
 | I-23 | Cooking time in the profile vs. per plan; free ingredient exclusions vs. fixed diet set | UC-02-1 ↔ FR-02, FR-03 | 6, 7 | Decide and align |
 | I-24 | Servings from the profile vs. per plan | UC-05 ↔ FR-03 | 6 | Use the per-plan value in UC-05 |
 | I-25 | Buttons only on desktop vs. everywhere | UC-04 ↔ NFR-12 | 6 | Buttons on all platforms |
