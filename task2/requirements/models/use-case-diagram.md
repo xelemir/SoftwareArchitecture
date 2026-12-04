@@ -52,6 +52,7 @@ User -- viewList
 User -- viewStats
 
 mealPref -- rc
+selectMeal -- sm
 viewList -- sm
 healthEval -- "Optional" -- llm
 ```
