@@ -2,6 +2,25 @@
 ## Goal model graphic
 ![goal model for MealSwipe](goalModel.svg)
 
+## List of goals (incl. IDs)
+- G-XX: Goal
+- SG-XX: Softgoal/Quality goal
+- GT-XX: (Goal) Task
+
+|ID|Goal|
+|--|--|
+|G-01|Meal plan|
+|G-02|Shopping list|
+|G-03|Shopping planning|
+|G-04|Sell promoted items|
+|QG-01|Easy/enjoyable meal selection|
+|QG-02|Provide varying/healthy meal plan|
+|QG-03|Reduce meal planning time|
+|T-01|Enter preferences|
+|T-02|Create a meal plan|
+|T-03|Select meals|
+|T-04|Create a shopping list|
+
 ## Goal Model piStar Code
 [piStar](https://github.com/jhcp/piStar)
 ### Usage
