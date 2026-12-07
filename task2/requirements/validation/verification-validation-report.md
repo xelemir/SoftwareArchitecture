@@ -33,8 +33,29 @@ The first iteration lead to following results:
 #### Use Case Diagram
 - Missing
 
+---
+### Second Iteration
+#### Functional Requirements
+- Every problem of first iteration addressed ✔️
+- Passed ✔️
+
+#### Non-functional Requirements
+- Every problem of first iteration addressed ✔️
+- Passed ✔️
+
+#### Domain Model
+- Every problem of first iteration addressed ✔️
+- Passed ✔️
+
+#### Goal Model
+- Consistent with Requirements ✔️
+
+#### Use Case Diagram
+- Consistent with Requirements ✔️
+
+---
 ### Remaining Assumptions
 - There exists available interfaces to fetch recipes / catalogs from as described in FR-05.
 - A dedicated server is available to host the server-side of this application.
 - **(Extension)** There is an LLM available which can be used for such evaluations as described in FR-13
- 
+
