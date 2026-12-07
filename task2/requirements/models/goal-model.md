@@ -4,22 +4,26 @@
 
 ## List of goals (incl. IDs)
 - G-XX: Goal
-- SG-XX: Softgoal/Quality goal
-- GT-XX: (Goal) Task
+- QG-XX: Softgoal/Quality goal
+- T-XX: (Goal) Task
 
-|ID|Goal|
-|--|--|
-|G-01|Meal plan|
-|G-02|Shopping list|
-|G-03|Shopping planning|
-|G-04|Sell promoted items|
-|QG-01|Easy/enjoyable meal selection|
-|QG-02|Provide varying/healthy meal plan|
-|QG-03|Reduce meal planning time|
-|T-01|Enter preferences|
-|T-02|Create a meal plan|
-|T-03|Select meals|
-|T-04|Create a shopping list|
+|ID|Goal|Actor|
+|--|--|--|
+|G-01|Meal plan|User|
+|G-02|Shopping list|User|
+|G-03|Shopping planning|User|
+|G-04|Share recipe data|Recipe catalog|
+|QG-01|Easy/enjoyable meal selection|User|
+|QG-02|Provide varying/healthy meal plan|MealSwipe|
+|QG-03|Reduce meal planning time|User|
+|QG-04|Respect dietary restrictions|MealSwipe|
+|QG-05|Stay within budget|MealSwipe|
+|T-01|Enter preferences|User|
+|T-02|Create a meal plan|MealSwipe|
+|T-03|Select meals|User|
+|T-04|Create a shopping list|MealSwipe|
+
+T-03 *Select meals*: the user selects meals by liking recipes during discovery. MealSwipe generates the meal plan from the liked recipes (T-02). Prices come from the recipe catalog, not from a live supermarket interface (live prices are out of scope).
 
 ## Goal Model piStar Code
 [piStar](https://github.com/jhcp/piStar)
@@ -116,7 +120,7 @@
     },
     {
       "id": "403ec088-5914-4561-be3b-75a107ebbd43",
-      "text": "Supermarket",
+      "text": "Recipe catalog",
       "type": "istar.Actor",
       "x": 761,
       "y": 49,
@@ -126,7 +130,7 @@
       "nodes": [
         {
           "id": "4b15838d-6207-4467-a119-00003587f69f",
-          "text": "Sell promoted items",
+          "text": "Share recipe data",
           "type": "istar.Goal",
           "x": 839,
           "y": 108,
@@ -148,7 +152,7 @@
       "nodes": [
         {
           "id": "55bb22c4-983b-4148-9294-9bb9739c2361",
-          "text": "Provide varying/healty meal plan",
+          "text": "Provide varying/healthy meal plan",
           "type": "istar.Quality",
           "x": 341,
           "y": 577,
@@ -172,6 +176,26 @@
           "type": "istar.Task",
           "x": 484,
           "y": 509,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "ea16fb0b-30c3-4a1d-9ec3-cd6b49cc0064",
+          "text": "Respect dietary restrictions",
+          "type": "istar.Quality",
+          "x": 150,
+          "y": 600,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "0a4bdd51-acf6-450e-a14a-0da81c85336c",
+          "text": "Stay within budget",
+          "type": "istar.Quality",
+          "x": 500,
+          "y": 590,
           "customProperties": {
             "Description": ""
           }
@@ -339,8 +363,8 @@
     {
       "id": "536b8f98-4889-45c5-a30f-47ca3c4a3f72",
       "type": "istar.AndRefinementLink",
-      "source": "19cc8e73-8ddc-4873-8549-bb7e28721bea",
-      "target": "36c696e9-33d3-4ab3-b0f3-93dc535b756c"
+      "source": "36c696e9-33d3-4ab3-b0f3-93dc535b756c",
+      "target": "19cc8e73-8ddc-4873-8549-bb7e28721bea"
     },
     {
       "id": "f8326134-4141-404d-aea5-6235ab7f84f1",
@@ -348,6 +372,20 @@
       "source": "da960cc7-eeed-4f63-a524-74129589d1f8",
       "target": "55bb22c4-983b-4148-9294-9bb9739c2361",
       "label": "make"
+    },
+    {
+      "id": "be6faca7-698a-42c7-984e-3d4de4e96015",
+      "type": "istar.ContributionLink",
+      "source": "da960cc7-eeed-4f63-a524-74129589d1f8",
+      "target": "ea16fb0b-30c3-4a1d-9ec3-cd6b49cc0064",
+      "label": "make"
+    },
+    {
+      "id": "56629588-941d-4c94-95d0-ff9caa9a5236",
+      "type": "istar.ContributionLink",
+      "source": "14c93f7b-2a1c-420a-8c96-7b15c6b2fe94",
+      "target": "0a4bdd51-acf6-450e-a14a-0da81c85336c",
+      "label": "help"
     }
   ],
   "display": {
@@ -374,6 +412,14 @@
     "55bb22c4-983b-4148-9294-9bb9739c2361": {
       "width": 133.84033203125,
       "height": 82.82533264160156
+    },
+    "ea16fb0b-30c3-4a1d-9ec3-cd6b49cc0064": {
+      "width": 115,
+      "height": 58
+    },
+    "0a4bdd51-acf6-450e-a14a-0da81c85336c": {
+      "width": 115,
+      "height": 58
     }
   },
   "tool": "pistar.2.1.0",
@@ -381,7 +427,7 @@
   "saveDate": "Thu, 03 Dec 2026 17:41:49 GMT",
   "diagram": {
     "width": 1000,
-    "height": 700,
+    "height": 720,
     "customProperties": {
       "Description": ""
     }

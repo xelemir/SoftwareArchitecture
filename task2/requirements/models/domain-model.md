@@ -59,10 +59,6 @@ classDiagram
         name : String
     }
 
-    class Retailer {
-        name : String
-    }
-
     class IngredientPrice {
         unitPriceEur : UnitPrice
     }
@@ -123,7 +119,6 @@ classDiagram
     Recipe "1" *-- "1..*" RecipeItem : contains
     RecipeItem "0..*" --> "1" Ingredient : specifies
 
-    Retailer "0..1" -- "0..*" IngredientPrice : provides
     IngredientPrice "0..*" --> "1" Ingredient : prices
 
     SwipeSession "1" -- "0..*" HealthEvaluation : presents
@@ -156,8 +151,7 @@ classDiagram
 | `RecipeProvider` | A source that supplies recipe content, such as a recipe platform. |
 | `RecipeItem` | The quantity of an ingredient specified in a particular recipe. |
 | `Ingredient` | A food item that can be referenced by recipes, prices, and shopping lists. |
-| `Retailer` | A grocery seller associated with ingredient prices. |
-| `IngredientPrice` | A catalog price in EUR per stated unit of an ingredient, optionally attributed to a retailer. |
+| `IngredientPrice` | A catalog price in EUR per stated unit of an ingredient, imported from a catalog source. Live prices are out of scope. |
 | `HealthEvaluation` | A comparison of a recipe's calories and protein with the active targets, with an explanation and a label identifying the evaluation source. |
 | `PlanningInputs` | The requested meal count and servings, optional EUR budget and cooking-time maximum, and optional calorie and protein targets per person for the whole plan. The profile nutrition defaults apply per meal. |
 | `MealPlan` | A system-generated selection of distinct liked, eligible recipes. Each recipe fills one meal slot. |
@@ -175,7 +169,7 @@ classDiagram
 - Dietary exclusions reflect one diet type (no restriction, vegetarian, or vegan), any of the 14 supported allergen groups, and individually excluded catalog ingredients. Recipes must meet these exclusions and the active cooking-time maximum to remain candidates. Missing or contradictory metadata for an active exclusion makes a recipe ineligible.
 - Planning inputs can override the profile cooking-time default. A default nutrition target for the whole plan is the corresponding profile per-meal target multiplied by the number of meals.
 - A yes answer retains candidates with the queried preference tag. A no answer removes them. The user can revise an answer. Changed answers or settings update the candidate pool and affected health evaluations before the next recommendation or plan.
-- A meal plan includes exactly the requested number of distinct eligible recipes liked in the same swipe session. An active budget requires complete pricing and a plan within that budget. Compliant plans are ranked by nutrient fit, cost, variety, and cooking time, in that order, with the recipe-ID tie-break defined in FR-16.
+- A meal plan includes exactly the requested number of distinct eligible recipes liked in the same swipe session. An active budget requires complete pricing and a plan within that budget. Compliant plans are ranked by nutrient fit, cost, variety, and cooking time, in that order, with the recipe-ID tie-break defined in FR-15.
 - A health evaluation shows the actual nutrition and active comparison targets. It classifies each active target as below, within, or above target, with a 10% tolerance. Its source is `rule-based`, `AI-generated`, or `rule-based (AI unavailable)`. The optional LLM can supply an explanation while the rule-based classifications remain in effect.
 - The shopping list combines quantities of the same ingredient in matching or compatible units. All lines use the same catalog price snapshot. Line costs are rounded half-up to cents and summed for the estimate and budget check. A missing price is shown as a notice. A complete total and budget check require a price for every line.
 - Saved plans retain their original settings, recipes, nutrition, shopping lists, and price snapshots. Plan ranking uses saved recipes for variety. Gamification can be turned off independently of planning.

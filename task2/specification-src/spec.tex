@@ -1,0 +1,333 @@
+% MealSwipe Software Requirements Specification (IEEE Std 830-1998).
+% Placeholders (%%-delimited names) are filled by build.py from the Markdown artifacts.
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}{../../requirements/stakeholders/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist{itemsep=0.1em,topsep=0.2em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MealSwipe -- Software Requirements Specification}
+\fancyhead[R]{\small Version 1.0}
+\fancyfoot[C]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% One requirement: ID, title, tag; body.
+\newenvironment{requirement}[3]%
+  {\par\medskip\noindent\textbf{#1\quad #2}\hfill\textit{#3}\par\nopagebreak}%
+  {\par}
+
+\setcounter{tocdepth}{2}
+\begin{document}
+
+% ------------------------------------------------------------------ title page
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+{\Huge\bfseries MealSwipe\par}
+\vspace{0.6cm}
+{\LARGE Software Requirements Specification\par}
+\vspace{0.4cm}
+{\large Health-aware meal planning by swiping\par}
+\vspace{2cm}
+{\large Version 1.0\par}
+\vspace{0.3cm}
+{\large December 2026\par}
+\vspace{2cm}
+{\large Team Berlin\par}
+\vspace{0.2cm}
+Jan, Paul, Pascal, Jenny, Georg, George\par
+\vfill
+Software Architecture Lab, WS 2026/27 -- Exercise Sheet 2\par
+Prepared in accordance with IEEE Std 830-1998\par
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ================================================================== 1
+\section{Introduction}
+
+\subsection{Purpose}
+This document specifies the software requirements for MealSwipe. It consolidates the results of the requirements engineering activities (Exercise Sheet 2, Tasks 2--10): stakeholders, requirements sources, domain model, goal model, use case model, functional and non-functional requirements, and traceability.
+
+The intended readers are the MealSwipe development team, which designs, implements, and tests the system against this specification, and the lab supervisors, who review it.
+
+\subsection{Scope}
+MealSwipe is a web application for weekly meal planning. The user answers a few coarse yes/no questions and then likes or dislikes dish cards by swiping. From the liked recipes, the system generates a plan of $X$ meals that satisfies the user's dietary exclusions and budget, ranks plans by fit with personal calorie and protein targets, cost, variety, and cooking time, and derives a priced shopping list.
+
+MealSwipe shall reduce planning effort, make costs known before shopping, support goal-fitting nutrition, and increase meal variety.
+
+The following are out of scope: live prices, ordering of groceries, medical diets, and native mobile applications.
+
+\subsection{Definitions, acronyms, and abbreviations}
+Table~\ref{tab:terms} defines the terms used in the requirements. Domain concepts are defined in the glossary in Section~\ref{sec:data}. Stakeholder abbreviations are defined in Table~\ref{tab:stakeholders}.
+
+\begin{longtable}{@{}P{3.3cm}P{12.2cm}@{}}
+\caption{Terms}\label{tab:terms}\\\toprule
+\textbf{Term} & \textbf{Meaning} \\\midrule\endfirsthead
+\toprule
+\textbf{Term} & \textbf{Meaning} \\\midrule\endhead
+%%TERMS%%
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}P{3.3cm}P{12.2cm}@{}}
+\caption{Acronyms and abbreviations}\label{tab:acronyms}\\\toprule
+\textbf{Abbreviation} & \textbf{Meaning} \\\midrule\endfirsthead
+\toprule
+\textbf{Abbreviation} & \textbf{Meaning} \\\midrule\endhead
+Core & Priority: part of the minimum deliverable (PIBA weeks 4--7) \\
+Extension & Priority: planned extension (PIBA weeks 8--10) \\
+FR & Functional requirement \\
+G / QG / T & Goal / quality goal / task in the goal model \\
+GDPR & General Data Protection Regulation, EU 2016/679 \\
+I-nn & Change request (issue) in the traceability matrix \\
+LLM & Large language model \\
+NFR & Non-functional requirement \\
+PIBA & Problem, Idea, Benefits, Action: the project proposal \\
+S & Number of servings per meal \\
+UC & Use case \\
+$X$ & Number of meals in a plan \\
+\bottomrule
+\end{longtable}
+
+\subsection{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item IEEE Std 830-1998, \emph{IEEE Recommended Practice for Software Requirements Specifications}.
+\item ISO/IEC 25010:2023, \emph{Systems and software engineering -- Product quality model}.
+\item Regulation (EU) 2016/679 (GDPR).
+\item Regulation (EU) No 1169/2011 on the provision of food information to consumers, Annex II (allergens).
+\item Team Berlin, \emph{MealSwipe PIBA}, Software Architecture Lab WS 2026/27.
+\item Project artifacts in the \texttt{requirements/} folder of this deliverable.
+\end{enumerate}
+
+Table~\ref{tab:sources} lists the requirements sources that were consulted (Task 3).
+
+\begin{longtable}{@{}P{3.6cm}P{11.9cm}@{}}
+\caption{Requirements sources}\label{tab:sources}\\\toprule
+\textbf{Source} & \textbf{Relevance to MealSwipe} \\\midrule\endfirsthead
+\toprule
+\textbf{Source} & \textbf{Relevance to MealSwipe} \\\midrule\endhead
+Chefkoch, Kitchen Stories & Recipe structure, ingredient lists, instructions, categorization, visual presentation \\
+Tinder & Swipe interface and interaction design \\
+Mealime & Meal planning, dietary filters, dislikes and allergies, shopping-list generation \\
+YAZIO, MyFitnessPal & Presentation of calories and macronutrients; personal nutrition targets \\
+GDPR & Profile management, data deletion, privacy \\
+ISO/IEC 25010:2023 & Quality model for the non-functional requirements \\
+German Nutrition Society (DGE) & Reference values for rule-based nutritional evaluation \\
+ISO 9241 & Usability and interaction design \\
+EU Regulation 1169/2011 & Allergen identification and nutrition declarations \\
+USDA FoodData Central, Open Food Facts & Nutrition and ingredient data; potential catalog import sources \\
+\bottomrule
+\end{longtable}
+
+\subsection{Overview}
+Section~\ref{sec:overall} describes the product context, functions, stakeholders, constraints, and assumptions, with the goal model and the use case model. Section~\ref{sec:specific} states the specific requirements. The appendices contain the use case specifications and the traceability matrix.
+
+% ================================================================== 2
+\section{Overall description}\label{sec:overall}
+
+\subsection{Product perspective}
+MealSwipe is a new, self-contained web application. It is built as a modular monolith with ports and adapters, so that data sources and the AI provider can be replaced. It consists of the following components:
+
+\begin{itemize}
+\item \textbf{Web Client:} swipe user interface, profile, meal plan, and shopping list in the browser.
+\item \textbf{Preference Engine:} holds the swipe session and selects the next question or dish card.
+\item \textbf{Recipe Catalog:} recipes, nutrition values, and prices, filled through import adapters.
+\item \textbf{User Profile:} account, dietary exclusions, nutrition targets, and plan history.
+\item \textbf{Health Evaluator:} rates recipes relative to the user's targets. A rule-based and an LLM-based implementation share one interface.
+\item \textbf{Meal Planner:} generates and ranks plans and derives the shopping list.
+\end{itemize}
+
+MealSwipe interfaces with two kinds of external systems: recipe catalog sources (import adapters) and, optionally, an LLM provider for health explanations. Section~\ref{sec:interfaces} specifies these interfaces.
+
+\subsection{Product functions}
+MealSwipe provides the following functions. Section~\ref{sec:functions} specifies them in detail.
+\begin{enumerate}
+\item Account and profile management, including dietary exclusions and nutrition defaults.
+\item Entry of planning inputs: number of meals, servings, cooking time, nutrition targets, and budget.
+\item Import of recipes and ingredient prices from catalog sources.
+\item Recipe discovery through coarse questions and dish cards, restricted by the dietary exclusions.
+\item Rule-based health evaluation, with an optional LLM explanation.
+\item Generation and ranking of the meal plan.
+\item Generation and pricing of the shopping list.
+\item Plan history and optional gamification.
+\end{enumerate}
+
+\paragraph{Goal model.} Figure~\ref{fig:goal} shows the stakeholder goals in iStar~2.0 notation (Task 5). Table~\ref{tab:goals} assigns the IDs used for tracing. G is a goal, QG a quality goal, and T a task. The user selects meals (T-03) by liking recipes; MealSwipe generates the meal plan from them (T-02). Prices come from the recipe catalog.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{goal-model.pdf}
+\caption{Goal model (iStar 2.0)}\label{fig:goal}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Goal model elements}\label{tab:goals}
+\begin{tabular}{@{}lll@{}}\toprule
+\textbf{ID} & \textbf{Element} & \textbf{Actor} \\\midrule
+%%GOALS%%
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Use case model.} Figure~\ref{fig:uc} shows the use case diagram (Task 6). Table~\ref{tab:uc} lists the use cases. Appendix~\ref{app:uc} contains the specifications of UC-04, UC-05, and UC-02-1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{use-case-diagram.pdf}
+\caption{Use case diagram}\label{fig:uc}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Use cases}\label{tab:uc}
+\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}\toprule
+\textbf{ID} & \textbf{Use case} & \textbf{ID} & \textbf{Use case} \\\midrule
+%%UCLIST%%
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{User characteristics and stakeholders}
+Users are adults who are familiar with web browsers. No training shall be required (NFR-11). Table~\ref{tab:stakeholders} lists the stakeholders (Task 2). All four user groups share these concerns: fast and diverse recommendations, low planning effort, ease of use, and an overview of costs. The table lists only the concerns specific to each group, and the importance and influence of each stakeholder (1 low to 5 high). Figure~\ref{fig:sm} shows the importance and influence of each stakeholder.
+
+\begin{longtable}{@{}P{3.1cm}P{1.2cm}P{1.6cm}P{4.9cm}P{3.9cm}@{}}
+\caption{Stakeholders}\label{tab:stakeholders}\\\toprule
+\textbf{Stakeholder} & \textbf{Abbr.} & \textbf{Imp./ Infl.} & \textbf{Main concerns} & \textbf{Potential conflict} \\\midrule\endfirsthead
+\toprule
+\textbf{Stakeholder} & \textbf{Abbr.} & \textbf{Imp./ Infl.} & \textbf{Main concerns} & \textbf{Potential conflict} \\\midrule\endhead
+End users & EU & 4/1 & Shared user concerns (see above) & Ease of use vs.\ extensive functionality \\
+Health-conscious users & HC & 5/1 & Accurate nutrition information, personalized health ratings, goal-fitting recommendations & Nutrition goals vs.\ budget and taste \\
+Users with dietary restrictions & DR & 5/1 & Reliable ingredient information, strict adherence to dietary exclusions & Strict filtering vs.\ recipe variety \\
+Budget-conscious users & BC & 5/1 & Affordable meals, reliable cost estimates, budget compliance & Low prices vs.\ nutrition quality and variety \\
+Project manager & PM & 5/5 & Deadlines, resources, project objectives & Feature scope vs.\ development effort \\
+Software developers & DEV & 3/5 & Modularity, maintainability, performance, testability, integration & Complex personalization vs.\ maintainability \\
+External service providers & EXT & 3/3 & Licensing terms, correct use of provided data & Data access restrictions vs.\ catalog completeness \\
+Marketing & MKT & 1/1 & User acquisition and engagement, brand awareness, differentiation & Feature promises vs.\ technical feasibility \\
+Regulatory authorities & REG & 5/5 & Data protection, transparency, consumer safety & Data collection vs.\ regulatory compliance \\
+Nutrition experts & NUT & 4/2 & Reliable calculations, transparent ratings, responsible recommendations & Scientific accuracy vs.\ simplified ratings \\
+\bottomrule
+\end{longtable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth,trim=40 330 30 40,clip]{stakeholder-matrix.pdf}
+\caption{Stakeholder matrix (influence vs.\ importance, scale 1--5)}\label{fig:sm}
+\end{figure}
+
+\subsection{Constraints}\label{sec:constraints}
+\begin{enumerate}
+\item The system shall be implemented in Python with Flask, use PostgreSQL for persistent data, and be deployed with Docker.
+\item The architecture shall be a modular monolith with ports and adapters.
+\item The processing of personal data shall comply with the GDPR [3].
+\item Allergen information shall follow the 14 allergen groups of EU Regulation 1169/2011, Annex II [4].
+\item Imported data shall be used under the licensing and usage terms of the external providers (NFR-16).
+\item Prices are catalog prices. Live prices, ordering, medical diets, and native apps are out of scope.
+\end{enumerate}
+
+\subsection{Assumptions and dependencies}
+\begin{enumerate}
+\item Interfaces to recipe catalog sources are available for import (FR-04.1, FR-04.2).
+\item A server is available to host the server side of the application.
+\item The allergen and diet declarations in the catalog data are correct. The system relies on declared metadata (NFR-14).
+\item For the extension: an LLM provider is available for health explanations (FR-12).
+\end{enumerate}
+
+\subsection{Apportioning of requirements}
+Each requirement has a priority. \emph{Core} requirements form the minimum deliverable (PIBA weeks 4--7). \emph{Extension} requirements are planned for PIBA weeks 8--10: FR-06.3, FR-12, FR-13, FR-23, NFR-04, and NFR-06. The system shall meet all Core requirements without any Extension requirement.
+
+% ================================================================== 3
+\section{Specific requirements}\label{sec:specific}
+Every requirement has a unique ID and a priority. Requirements that were split keep their original number with a sub-ID (for example FR-01.1). Appendix~\ref{app:trace} traces every requirement to goals, use cases, and stakeholders.
+
+\subsection{External interface requirements}\label{sec:interfaces}
+\begin{description}[style=nextline]
+\item[User interface] Web client in desktop and mobile browsers. Every swipe action has an equivalent visible button and keyboard control (NFR-12).
+\item[Software interfaces] Recipe catalog adapters import recipes and ingredient prices (FR-04.1, FR-04.2, NFR-10, NFR-16). Health evaluators implement one evaluator interface; the optional LLM evaluator calls an external LLM provider (FR-12, FR-13, NFR-04, NFR-06, NFR-09).
+\item[Communication interfaces] All client and external provider connections use HTTPS (NFR-08).
+\item[Hardware interfaces] None.
+\end{description}
+
+\subsection{Functional requirements}\label{sec:functions}
+The functional requirements are organized by feature (IEEE Std 830-1998, Annex A.5).
+%%FR%%
+
+\subsection{Performance requirements}
+%%NFR_PERF%%
+
+\subsection{Logical database requirements}\label{sec:data}
+Figure~\ref{fig:domain} shows the conceptual domain model (Task 4). Table~\ref{tab:glossary} defines its concepts.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{domain-model.pdf}
+\caption{Domain model (UML conceptual class diagram)}\label{fig:domain}
+\end{figure}
+
+\begin{longtable}{@{}P{3.6cm}P{11.9cm}@{}}
+\caption{Domain glossary}\label{tab:glossary}\\\toprule
+\textbf{Concept} & \textbf{Definition} \\\midrule\endfirsthead
+\toprule
+\textbf{Concept} & \textbf{Definition} \\\midrule\endhead
+%%GLOSSARY%%
+\bottomrule
+\end{longtable}
+
+\subsection{Design constraints}
+The constraints in Section~\ref{sec:constraints} apply. %%NFR_CONSTRAINT%%
+
+\subsection{Software system attributes}
+The non-functional requirements are classified according to ISO/IEC 25010:2023 [2]. Table~\ref{tab:quality} lists the selected quality characteristics, their priority, and the requirements that make them measurable. Every NFR states a measurable criterion, its operating context, and its verification method.
+
+{\small
+\begin{longtable}{@{}P{2.3cm}P{1.3cm}P{2.5cm}P{1.5cm}P{7.3cm}@{}}
+\caption{Selected quality characteristics (ISO/IEC 25010:2023)}\label{tab:quality}\\\toprule
+\textbf{Characteristic} & \textbf{Priority} & \textbf{Sub-characteristics} & \textbf{NFRs} & \textbf{Rationale} \\\midrule\endfirsthead
+\toprule
+\textbf{Characteristic} & \textbf{Priority} & \textbf{Sub-characteristics} & \textbf{NFRs} & \textbf{Rationale} \\\midrule\endhead
+%%QUALITY_MODEL%%
+\bottomrule
+\end{longtable}}
+
+%%NFR_ATTRIBUTES%%
+
+% ================================================================== appendices
+\clearpage
+\appendix
+\section{Use case specifications}\label{app:uc}
+%%USE_CASES%%
+
+\section{Traceability matrix}\label{app:trace}
+Table~\ref{tab:trace} traces each requirement backward to goals, use cases, and stakeholders. \emph{Partial} marks a weak trace. The UC-01 column includes UC-01a to UC-01c, the UC-02 column includes UC-02a. Every FR traces to at least one use case. An NFR without a goal is justified by the concerns of the listed stakeholders. Every goal model element and every use case is realized by at least one requirement; G-03 is realized through its sub-goal G-02. All change requests raised during traceability analysis are closed (\texttt{traceability-matrix.md}, section 3.9).
+
+{\small
+\begin{longtable}{@{}P{1.4cm}P{4.2cm}P{6.0cm}P{3.6cm}@{}}
+\caption{Traceability of requirements to goals, use cases, and stakeholders}\label{tab:trace}\\\toprule
+\textbf{Req.} & \textbf{Goals} & \textbf{Use cases} & \textbf{Stakeholders} \\\midrule\endfirsthead
+\toprule
+\textbf{Req.} & \textbf{Goals} & \textbf{Use cases} & \textbf{Stakeholders} \\\midrule\endhead
+%%TRACE%%
+\bottomrule
+\end{longtable}}
+
+\end{document}

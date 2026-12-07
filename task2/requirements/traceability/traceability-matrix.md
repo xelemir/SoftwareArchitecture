@@ -1,8 +1,6 @@
 # Traceability Matrix – MealSwipe
 
-**Iteration 0:** state of the artifacts on 2026-12-04, without corrections.
-
-**Iteration 1 (requirements only):** the FR rows reflect the revised [functional.md](../requirements/functional.md) (split IDs FR-nn.m, FR-04 retired), and NFR-17 was added to [non-functional.md](../requirements/non-functional.md). All other artifacts and rows are unchanged. See [3.8](#38-status-after-iteration-1-requirements) and the change log.
+**Iterations:** iteration 0 recorded the traces of the first artifact versions (2026-12-04) and raised change requests I-01 – I-30. Iteration 1 revised the functional and non-functional requirements (I-31 – I-36). Iteration 2 aligned all models with the requirements (2026-12-07). Sections 1 and 2 show the current state; section 3 summarizes all change requests and their resolution. All IDs in this document are the current IDs.
 
 ---
 
@@ -33,37 +31,39 @@
 
 ### 1.3 Goal model elements
 
-Provisional IDs (I-29).
+IDs as defined in [goal-model.md](../models/goal-model.md) (I-29).
 
-| ID | Element (as named in goal model) | Type | Actor | Refinement / contribution in model |
+| ID | Element | Type | Actor | Refinement / contribution in model |
 |---|---|---|---|---|
-| G-01 | Meal plan | Goal | User | AND-refines G-02 and T-03 (I-29) |
+| G-01 | Meal plan | Goal | User | AND-refines G-02; AND-refined by T-03 |
 | G-02 | Shopping list | Goal | User | AND-refines G-03; *helps* QG-03 |
 | G-03 | Shopping planning | Goal | User | Root goal |
-| G-04 | Sell promoted items | Goal | Supermarket | Receives dependency "Item prices" |
+| G-04 | Share recipe data | Goal | Recipe catalog | Dependee of "Item prices" (T-04) |
 | QG-01 | Easy/Enjoyable meal selection | Quality | User | – |
 | QG-02 | Provide varying/healthy meal plan | Quality | MealSwipe | – |
 | QG-03 | Reduce meal planning time | Quality | User | – |
+| QG-04 | Respect dietary restrictions | Quality | MealSwipe | – |
+| QG-05 | Stay within budget | Quality | MealSwipe | – |
 | T-01 | Enter preferences | Task | User | *helps* QG-01 |
-| T-02 | Create a meal plan | Task | MealSwipe | *makes* QG-02 |
-| T-03 | Select meals | Task | User | AND-refined by G-01 (I-29); *hurts* QG-03 |
-| T-04 | Create a shopping list | Task | MealSwipe | Depends on Supermarket for "Item prices" |
+| T-02 | Create a meal plan | Task | MealSwipe | *makes* QG-02 and QG-04 |
+| T-03 | Select meals (by liking recipes) | Task | User | AND-refines G-01; *hurts* QG-03 |
+| T-04 | Create a shopping list | Task | MealSwipe | *helps* QG-05; depends on G-04 for "Item prices" |
 
 ### 1.4 Use cases
 
 | ID | Use case | Spec |
 |---|---|---|
-| UC-01 / 01a / 01b | Authorize / Login / Register new account | – |
-| UC-02 | Update user profile | – |
-| UC-02-1 | Set hard filter values | [Spec 3](../use-cases/use-case-specification-3.md) |
-| UC-02-2 | Set user data | – |
-| UC-03 | Start new meal planning | – |
+| UC-01 / 01a / 01b / 01c | Authorize / Login / Register new account / Logout | – |
+| UC-02 / 02a | Update user profile / Delete account | – |
+| UC-02-1 | Set dietary exclusions | [Spec 3](../use-cases/use-case-specification-3.md) |
+| UC-02-2 | Set profile defaults | – |
+| UC-03 | Start new meal planning (enter planning inputs) | – |
 | UC-04 | Enter meal preferences | [Spec 1](../use-cases/use-case-specification-1.md) |
-| UC-04-1 | Find matching meals | – |
-| UC-04-2 | Rank meals | – |
-| UC-04-3 | Evaluate recipe health against diet | – |
-| UC-04-4 | Ensure varying meal plan | – |
-| UC-05 | Select actual meal(s) to shop for | [Spec 2](../use-cases/use-case-specification-2.md) |
+| UC-04-1 | Find matching recipes | – |
+| UC-04-2 | Evaluate recipe health against targets | – |
+| UC-05 | Generate meal plan | [Spec 2](../use-cases/use-case-specification-2.md) |
+| UC-05-1 | Rank meal plans | – |
+| UC-05-2 | Ensure varying meal plan | – |
 | UC-06 | View shopping list | – |
 | UC-07 | View past planning/stats | – |
 
@@ -81,177 +81,123 @@ Provisional IDs (I-29).
 
 ## 2. Traceability matrix (vertical, forward and backward)
 
+State after iteration 2.
+
 | Mark | Meaning |
 |---|---|
 | ✓ | trace exists |
 | ~ | weak or partial trace |
-| ⚠ in a goal/UC cell | conflicting trace (the artifacts contradict each other) |
-| ⚠ in `Goal?` / `UC?` | the requirement has no trace to any goal / use case |
+| – in `Goal?` (FR) | no matching goal; the FR traces to a use case (Task 7 requires goals *or* use cases) |
+| S in `Goal?` (NFR) | justified by stakeholder concerns only (relationship *justified by*, 1.2) |
 | ⚠ 0 in `Σ traces` | the goal / use case is not realized by any requirement |
 | empty | no relationship (normal) |
 
-- The UC-01 column includes UC-01a and UC-01b.
-- AND-refinement ancestors are not repeated (G-01 → G-02 → G-03).
+- The UC-01 column includes UC-01a, UC-01b, and UC-01c. The UC-02 column includes UC-02a.
+- AND-refinement ancestors are not repeated (T-03 → G-01 → G-02 → G-03).
 
-| Req | G-01 | G-02 | G-03 | G-04 | QG-01 | QG-02 | QG-03 | T-01 | T-02 | T-03 | T-04 | UC-01 | UC-02 | UC-02-1 | UC-02-2 | UC-03 | UC-04 | UC-04-1 | UC-04-2 | UC-04-3 | UC-04-4 | UC-05 | UC-06 | UC-07 | Goal? | UC? | Stakeholders | Issues |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **FR-01.1** |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ✓ | EU, REG | I-10, I-33, I-34 |
-| **FR-01.2** |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ✓ | EU, REG | I-10, I-33 |
-| **FR-01.3** |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ~ | EU, REG | I-10, I-15, I-33 |
-| **FR-01.4** |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ~ | EU, HC, DR, REG | I-10, I-33 |
-| **FR-01.5** |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ~ | REG | I-10, I-20 |
-| **FR-02.1** |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | DR | I-23, I-34 |
-| **FR-02.2** |  |  |  |  |  | ✓ |  | ✓ |  |  |  |  | ✓ | ✓ | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | HC | I-23 |
-| **FR-03** | ✓ |  |  |  |  |  |  | ✓ |  |  |  |  | ~ | ~ |  | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, HC, BC | I-01, I-14, I-23, I-24 |
-| **FR-04** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | – | – | – | retired, merged into FR-03 (I-01) |
-| **FR-05.1** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ⚠ | ~ | EXT, DEV | I-10, I-21, I-26, I-33 |
-| **FR-05.2** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ⚠ | ~ | EXT, BC | I-10, I-26, I-33 |
-| **FR-06** |  |  |  |  |  |  |  | ~ |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  | ~ | ✓ | DR | I-11, I-23 |
-| **FR-07.1** |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ |  | ✓ |  |  | ✓ | ✓ | EU, HC, BC, DR, EXT | I-27, I-32, I-33 |
-| **FR-07.2** |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU | I-33 |
-| **FR-07.3** |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ~ | ✓ | EU | I-05, I-33 |
-| **FR-08** |  |  |  |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ✓ | ~ | EU | I-12 |
-| **FR-09** |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ~ | ✓ | EU, DR | – |
-| **FR-10** |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ~ |  |  |  |  |  |  |  | ⚠ | ✓ | EU | I-10 |
-| **FR-11** |  |  |  |  | ✓ |  | ✓ | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ | EU | I-02, I-12, I-21, I-31 |
-| **FR-12** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | HC, NUT | – |
-| **FR-13** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | HC, NUT, EXT | I-05, I-34 |
-| **FR-14** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ⚠ | ✓ | EU, DEV | I-05, I-10, I-34 |
-| **FR-15** | ✓ |  |  |  |  |  |  |  | ✓ | ⚠ |  |  |  |  |  |  |  |  | ~ |  |  | ⚠ |  |  | ✓ | ~ | EU, BC | I-11, I-22, I-34 |
-| **FR-16** |  |  |  |  |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ |  | ✓ |  |  |  | ✓ | ✓ | HC, BC, DR | I-03, I-11 |
-| **FR-17** | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ✓ | ~ | EU | I-22 |
-| **FR-18** | ✓ |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | EU, HC, BC | I-13, I-22 |
-| **FR-19** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ⚠ | HC | I-13 |
-| **FR-20** |  | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | I-24 |
-| **FR-21** |  | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | BC, EU | I-04, I-11, I-26 |
-| **FR-22** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ | ✓ | EU, HC | I-15 |
-| **FR-23** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ⚠ | ✓ | EU | I-10 |
-| **FR-24** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ | ⚠ | ~ | MKT | I-06, I-10, I-34 |
-| **NFR-01** |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU | I-07 |
-| **NFR-02** |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | I-07, I-22, I-35 |
-| **NFR-03** |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  | ✓ |  |  | ⚠ | ✓ | EU, DEV | I-07, I-10 |
-| **NFR-04** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ⚠ | ✓ | EU, DEV | I-05, I-10 |
-| **NFR-05** |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ⚠ | ✓ | EU | I-10 |
-| **NFR-06** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ⚠ | ✓ | HC, DR, REG | I-05, I-10 |
-| **NFR-07** |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ✓ | EU, REG, HC, DR | I-10 |
-| **NFR-08** |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ✓ | EU, REG | I-10, I-36 |
-| **NFR-09** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ⚠ | ✓ | DEV, PM | I-08, I-10 |
-| **NFR-10** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  | ⚠ | ~ | DEV, EXT | I-08, I-10 |
-| **NFR-11** |  |  |  |  | ✓ |  | ✓ |  |  |  |  | ✓ |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | – |
-| **NFR-12** |  |  |  |  | ✓ |  |  |  |  |  |  | ✓ | ✓ |  |  |  | ~ |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ | EU | I-09, I-25 |
-| **NFR-13** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ |  | ✓ | ✓ | HC, BC, NUT | – |
-| **NFR-14** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  | ⚠ | ✓ | DR | I-11 |
-| **NFR-15** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ⚠ | DEV, PM | I-10 |
-| **NFR-16** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ⚠ | ~ | EXT | I-10, I-21, I-36 |
-| **NFR-17** |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ⚠ | ✓ | EU, REG | I-10, I-36 |
-| **Σ traces** | **4** | **2** | 0 (via G-02) | ⚠ 0 | **9** | **7** | **5** | **6** | **2** | ⚠ 0 | **2** | **10** | **8** | **5** | **1** | **1** | **14** | **4** | **3** | **9** | **2** | **8** | **7** | **4** |  |  |  |  |
-
-## 3. Open issues
-
-### 3.1 Too detailed or possibly unneeded requirements
-
-| ID | Issue | Where | Task | Fix |
-|---|---|---|---|---|
-| I-01 | Technical input checks ("non-finite" etc.) | FR-04 | 7 | Shorten, or merge into FR-03 |
-| I-02 | Prescribes the filter algorithm | FR-11 | 7 | Keep only "questions narrow the candidates" |
-| I-03 | 4-level ranking order and a tie-break by recipe IDs | FR-16 | 7 | "Rank by nutrient fit, cost, variety" |
-| I-04 | Half-up rounding and price snapshot | FR-21 | 7 | "Show estimated total, mark missing prices" |
-| I-05 | Optional LLM extension takes 4 requirements | FR-13, FR-14, NFR-04, NFR-06 | 7, 8 | Decide if planned, else remove or defer |
-| I-06 | Optional gamification, only a Marketing concern | FR-24 | 7 | Decide if planned, else remove or defer |
-| I-07 | Full test environment and load mix | NFR-01, NFR-02, NFR-03 | 8 | One target per NFR, setup to the test plan |
-| I-08 | "Familiar developer within 8 h" is not verifiable | NFR-09, NFR-10 | 8 | "Change only touches the adapter" |
-| I-09 | Browser versions and viewport widths | NFR-12 | 8 | "Every action works without swiping" |
-
-### 3.2 Missing goals
-
-| ID | Issue | Where | Task | Fix |
-|---|---|---|---|---|
-| I-10 | No goal for authentication, validation, catalog import, AI fallback, reopening plans, gamification, reliability, security, maintainability, portability | FR-01, 04, 05, 10, 14, 23, 24; NFR-03 – 10, 15, 16 | 5 | Resolve 3.1 first, then add PIBA quality goals |
-| I-11 | No goal for dietary safety and budget | FR-06, 15, 16, 21; NFR-14 | 5 | Add *Respect dietary restrictions*, *Stay within budget* |
-
-### 3.3 Missing use cases or use-case steps
-
-| ID | Issue | Where | Task | Fix |
-|---|---|---|---|---|
-| I-12 | No dish like/dislike, no answer revision | UC-04 ↔ FR-08, FR-11 | 6 | Add the steps to UC-04 |
-| I-13 | No use case shows the plan summary | FR-18, FR-19 | 6 | Add a step to UC-05 |
-| I-14 | Planning inputs (X, servings, budget) are in no use case | FR-03, UC-03 | 6 | Add the steps to UC-03 or UC-04 |
-| I-15 | Saving a plan and signing out are in no use case | FR-22, FR-01 | 6 | Add "save plan"; drop sign-out from FR-01 |
-| I-16 | No preconditions or postconditions | UC specs 1–3 | 6 | Add both to each spec |
-
-### 3.4 Missing requirements
-
-| ID | Issue | Where | Task | Fix |
-|---|---|---|---|---|
-| I-17 | Goal *Sell promoted items* has no requirement | Goal model G-04 | 5 | Remove the goal |
-| I-18 | Cooking methods/devices have no requirement | UC-02-1 step 5 | 6, 7 | Remove from UC, or add an FR |
-| I-19 | Ingredients in stock have no requirement | UC-05 alt. 2a | 6, 7 | Remove from UC, or add an FR |
-| I-20 | No account/data deletion (GDPR) | Sources, FR-01, FR-02 | 7 | Add an FR |
-
-### 3.5 Missing domain concepts
-
-| ID | Issue | Where | Task | Fix |
-|---|---|---|---|---|
-| I-21 | Missing: user account, coarse question/answer, recipe preference tags, saved plan, plan nutrient targets, cooking-time max, attribution, evaluation source, gamification progress | Domain model ↔ FR-01, 03, 05, 08, 11, 12 – 14, 21 – 24 | 4 | Resolve 3.1 first, then add what remains |
-
-### 3.6 Artifacts not correlating
-
-| ID | Issue | Where | Task | Fix |
-|---|---|---|---|---|
-| I-22 | User picks the meals vs. system generates X meals | UC-05, T-03 ↔ FR-15 – 18 | 6, 7 | Team decision, then align |
-| I-23 | Cooking time in the profile vs. per plan; free ingredient exclusions vs. fixed diet set | UC-02-1 ↔ FR-02, FR-03 | 6, 7 | Decide and align |
-| I-24 | Servings from the profile vs. per plan | UC-05 ↔ FR-03 | 6 | Use the per-plan value in UC-05 |
-| I-25 | Buttons only on desktop vs. everywhere | UC-04 ↔ NFR-12 | 6 | Buttons on all platforms |
-| I-26 | Price source: Supermarket API vs. catalog vs. `Retailer` | UC diagram, goal model, FR-05, FR-21, domain model | 4, 5, 6 | Agree on one concept and name |
-| I-27 | Different terms: recipe/dish/meal, coarse/categorizing question, exclusions/hard filters, HealthRating/health evaluation | All | 4, all | Fix the terms in the glossary |
-| I-28 | ISO/IEC 25010:2023 vs. 2011 | Sources ↔ NFRs | 3, 8 | Use one version |
-
-### 3.7 Other
-
-| ID | Issue | Where | Task | Fix |
-|---|---|---|---|---|
-| I-29 | No IDs, typo "healty", combined qualities, Meal plan/Select meals link reversed | Goal model | 5 | Add IDs, split the qualities, fix the link |
-| I-30 | Goal model and UC diagram still listed as "Missing" | V&V report | 9 | Re-check both models |
-
-### 3.8 Status after iteration 1 (requirements)
-
-Only `functional.md` and `non-functional.md` were changed. Issues that need changes in other artifacts stay open for their owners.
-
-| ID | Status | Change in functional.md |
-|---|---|---|
-| I-01 | Resolved | FR-04 merged into FR-03 (ID retired). |
-| I-02 | Resolved | FR-11 keeps only the observable yes/no behaviour. |
-| I-03 | Not applied, to discuss | Without the order and tie-break, FR-16 is ambiguous and not verifiable (Task 7). |
-| I-04 | Not applied, to discuss | NFR-13 ("exact to EUR 0.01") needs the fixed rounding rule in FR-21. |
-| I-05, I-06 | Not applied, to discuss | LLM evaluator and gamification are planned PIBA extensions (weeks 8–10); kept as *Extension*. FR-24 now names concrete measures. |
-| I-15 | Partly resolved | Sign-out kept as FR-01.3 (needed for NFR-07 on shared devices). Use case for logout and saving a plan still missing (Task 6). |
-| I-20 | Resolved in FRs | FR-01.5 added. A use case for deleting the account is still missing (Task 6). |
-| I-22 | Open | FR-15 unchanged (system generates the plan, as in the PIBA). Team decision needed, then UC-05 to be aligned (Task 6). |
-| I-23 | Resolved in FRs | FR-02.1 now includes excluded ingredients and the diet type, as in UC-02-1. FR-02.2 adds a profile default cooking-time maximum that FR-03 can override per plan. Fixed allergen set (EU 1169/2011) instead of free allergen entry. |
-| I-24 | Open | FR-03 keeps servings per plan. UC-05 still takes them from the profile (Task 6). |
-| I-07 | Not applied, to discuss | Task 8 requires an operating context for every NFR. NFR-02 and NFR-03 already reuse the NFR-01 environment instead of repeating it. |
-| I-08 | Resolved | NFR-09/10: primary criterion is the set of changed files; "familiar developer" replaced by "a team member who did not implement the existing evaluator/adapter, working only from the documented interface". |
-| I-09 | Not applied, to discuss | Browsers and viewport widths are the operating context of NFR-12 (Task 8). |
-| I-28 | Resolved in NFRs | non-functional.md now uses ISO/IEC 25010:2023, as in the sources table (usability → interaction capability, portability → flexibility, safety added). |
-| I-27 | Partly resolved | Terms table added to functional.md; FRs use *recipe*, *dish card*, *meal*, *coarse question*, *dietary exclusions*, *hard constraints*. Other artifacts unchanged. |
-
-**New issues raised in iteration 1:**
-
-| ID | Issue | Where | Task | Status |
-|---|---|---|---|---|
-| I-31 | Coarse questions are Core in FR-11 but scheduled as an extension in the PIBA (weeks 8–10) | FR-11 ↔ PIBA | 7 | Kept Core, to discuss: UC-04 and NFR-11/12 rely on the questions. |
-| I-32 | Allergens were not shown on recipes, although users with dietary restrictions need them (EU 1169/2011) | FR-07 | 7 | Resolved: FR-07.1. |
-| I-33 | Compound requirements are hard to trace and verify | FR-01, FR-05, FR-07 | 7 | Resolved: split into FR-01.1 – 01.5, FR-05.1 – 05.2, FR-07.1 – 07.3. |
-| I-35 | NFR-02 tested only 1–7 meals and 1–4 servings although FR-03 allows 1–14 and 1–10; "feasible request" undefined (V&V report) | NFR-02 ↔ FR-03 | 8 | Resolved: full FR-03 range, *feasible* defined. |
-| I-36 | No ISO sub-characteristics; NFR-16 is a legal constraint rather than compatibility; no NFR for password storage and sessions although FR-01.1 – 01.3 introduce them | NFRs | 8 | Resolved: sub-characteristic per NFR, NFR-16 marked as constraint, NFR-17 added; NFR-14 now classified as safety. |
-| I-34 | Undefined terms: "unique credentials", "supported allergen set", source of a failed evaluation, "preference pool", "personalized explanation", "such as" (partly from the V&V report) | FR-01, 02, 13, 14, 15, 24 | 7 | Resolved. |
+| Req | G-01 | G-02 | G-03 | G-04 | QG-01 | QG-02 | QG-03 | QG-04 | QG-05 | T-01 | T-02 | T-03 | T-04 | UC-01 | UC-02 | UC-02-1 | UC-02-2 | UC-03 | UC-04 | UC-04-1 | UC-04-2 | UC-05 | UC-05-1 | UC-05-2 | UC-06 | UC-07 | Goal? | UC? | Stakeholders | Related issues (closed) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **FR-01.1** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | – | ✓ | EU, REG | I-10, I-33, I-34 |
+| **FR-01.2** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | – | ✓ | EU, REG | I-10, I-33 |
+| **FR-01.3** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | – | ✓ | EU, REG | I-10, I-15, I-33 |
+| **FR-01.4** |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  | – | ~ | EU, HC, DR, REG | I-10, I-33 |
+| **FR-01.5** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | – | ✓ | REG | I-10, I-20 |
+| **FR-02.1** |  |  |  |  |  |  |  | ✓ |  | ✓ |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | DR | I-23, I-34 |
+| **FR-02.2** |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | HC | I-23 |
+| **FR-03** | ✓ |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, HC, BC | I-01, I-14, I-23, I-24 |
+| **FR-04.1** |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  | ~ |  |  |  |  | ✓ | ~ | EXT, DEV | I-10, I-21, I-26, I-33 |
+| **FR-04.2** |  |  |  | ✓ |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  | ✓ | ~ | EXT, BC | I-10, I-26, I-33 |
+| **FR-05** |  |  |  |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  | ✓ | ✓ | DR | I-11, I-23 |
+| **FR-06.1** |  |  |  |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  | ✓ | ✓ | EU, HC, BC, DR, EXT | I-27, I-32, I-33 |
+| **FR-06.2** |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU | I-33 |
+| **FR-06.3** |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  | ✓ | ✓ | EU | I-05, I-33 |
+| **FR-07** |  |  |  |  | ✓ |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU | I-12 |
+| **FR-08** |  |  |  |  | ~ |  |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU, DR | – |
+| **FR-09** |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU | I-10 |
+| **FR-10** |  |  |  |  | ✓ |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  | ✓ | ✓ | EU | I-02, I-12, I-21, I-31 |
+| **FR-11** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  | ✓ | ✓ | HC, NUT | – |
+| **FR-12** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  | ✓ | ✓ | HC, NUT, EXT | I-05, I-34 |
+| **FR-13** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  | – | ✓ | EU, DEV | I-05, I-10, I-34 |
+| **FR-14** | ✓ |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  | ✓ | ✓ | EU, BC, DR | I-11, I-22, I-34 |
+| **FR-15** |  |  |  |  |  | ✓ |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  | ✓ | ✓ | HC, BC, DR | I-03, I-11 |
+| **FR-16** | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | EU | I-22 |
+| **FR-17** | ✓ |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | EU, HC, BC | I-13, I-22 |
+| **FR-18** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ | ✓ | HC | I-13 |
+| **FR-19** |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ |  | ✓ | ✓ | EU | I-24 |
+| **FR-20** |  | ✓ |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  | ✓ |  | ✓ | ✓ | BC, EU | I-04, I-11, I-26 |
+| **FR-21** |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  | ✓ |  | ✓ | ✓ | ✓ | EU, HC | I-15 |
+| **FR-22** | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | EU | I-10 |
+| **FR-23** |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ | ✓ | ~ | MKT | I-06, I-10, I-34 |
+| **NFR-01** |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | EU | I-07 |
+| **NFR-02** |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  | ✓ |  | ✓ | ✓ | EU | I-07, I-22, I-35 |
+| **NFR-03** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  | ✓ |  |  |  |  | S | ✓ | EU, DEV | I-07, I-10 |
+| **NFR-04** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  | S | ✓ | EU, DEV | I-05, I-10 |
+| **NFR-05** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | S | ✓ | EU | I-10 |
+| **NFR-06** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  | S | ✓ | HC, DR, REG | I-05, I-10 |
+| **NFR-07** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | S | ✓ | EU, REG, HC, DR | I-10 |
+| **NFR-08** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | S | ✓ | EU, REG | I-10, I-36 |
+| **NFR-09** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  | S | ✓ | DEV, PM | I-08, I-10 |
+| **NFR-10** |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  | ✓ | ~ | DEV, EXT | I-08, I-10 |
+| **NFR-11** |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  |  | ✓ |  |  |  |  | ✓ |  |  | ✓ |  |  | ✓ |  | ✓ | ✓ | EU | – |
+| **NFR-12** |  |  |  |  | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  | ✓ |  |  | ✓ |  |  | ✓ |  | ✓ | ✓ | EU | I-09, I-25 |
+| **NFR-13** |  |  |  |  |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  | ✓ | ✓ | HC, BC, NUT | – |
+| **NFR-14** |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  | ✓ | ✓ | DR | I-11 |
+| **NFR-15** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | S | – | DEV, PM | I-10 |
+| **NFR-16** |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  | ✓ | ~ | EXT | I-10, I-21, I-36 |
+| **NFR-17** |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  | S | ✓ | EU, REG | I-10, I-36 |
+| **Σ traces** | **5** | **2** | 0 (via G-02) | **4** | **10** | **7** | **5** | **6** | **5** | **7** | **2** | **2** | **2** | **10** | **7** | **3** | **2** | **1** | **12** | **4** | **9** | **13** | **3** | **2** | **7** | **4** |  |  |  |  |
 
 ---
 
+## 3. Change requests
+
+All change requests are closed.
+
+| ID | Change request | Resolution | Iteration |
+|---|---|---|---|
+| I-01 | Input validation was a separate, overly technical requirement. | Merged into FR-03. | 1 |
+| I-02 | FR-10 prescribed the filter algorithm of the coarse questions. | FR-10 keeps only the observable yes/no behaviour. | 1 |
+| I-03 | Proposal: shorten the plan ranking of FR-15. | Rejected: the order and tie-break make FR-15 verifiable. | 2 |
+| I-04 | Proposal: drop the rounding rule and price snapshot of FR-20. | Rejected: NFR-13 depends on them. | 2 |
+| I-05 | The optional LLM extension needs four requirements (FR-12, FR-13, NFR-04, NFR-06). | Kept as *Extension* (PIBA weeks 8–10). | 2 |
+| I-06 | Gamification (FR-23) serves only a marketing concern. | Kept as *Extension*; measures defined. | 1 |
+| I-07 | NFR-01 – NFR-03 describe a full test environment. | Rejected: Task 8 requires an operating context; NFR-02 and NFR-03 reuse the NFR-01 environment. | 2 |
+| I-08 | "Familiar developer within 8 h" (NFR-09, NFR-10) is not verifiable. | Changed-files criterion; developer defined. | 1 |
+| I-09 | NFR-12 names browser versions and viewport widths. | Rejected: these form the operating context of NFR-12. | 2 |
+| I-10 | Many requirements had no goal. | Every FR traces to a use case (Task 7: goals *or* use cases); NFRs without a goal are justified by stakeholders (1.2). New goal traces for FR-04.1, FR-04.2, FR-09, FR-22, FR-23. | 2 |
+| I-11 | No goal for dietary safety and budget. | QG-04 *Respect dietary restrictions* and QG-05 *Stay within budget* added. | 2 |
+| I-12 | UC-04 had no like/dislike and no answer revision. | UC-04 steps 6–7 and alternative 4a. | 2 |
+| I-13 | No use case showed the plan summary (FR-17, FR-18). | UC-05 step 3. | 2 |
+| I-14 | The planning inputs were in no use case. | UC-03 and UC-04 step 1. | 2 |
+| I-15 | Saving a plan and signing out were in no use case. | UC-05 step 5; UC-01c *Logout*. | 2 |
+| I-16 | The use case specifications had no pre- and postconditions. | Added to all three specifications. | 2 |
+| I-17 | The Supermarket goal *Sell promoted items* had no requirement. | Goal removed (out of scope). | 2 |
+| I-18 | Cooking methods (UC-02-1) had no requirement. | Removed from UC-02-1 (no catalog data, out of scope). | 2 |
+| I-19 | Ingredients in stock (UC-05) had no requirement. | Removed from UC-05 (out of scope). | 2 |
+| I-20 | No account deletion (GDPR Art. 17). | FR-01.5 and UC-02a *Delete account*. | 2 |
+| I-21 | The domain model missed account, coarse questions, saved plans, and other concepts. | Concepts added to the domain model. | 2 |
+| I-22 | The user picked the meals (UC-05, T-03), but the FRs and the PIBA let the system generate the plan. | The system generates the plan from the liked recipes. UC-05 is *Generate meal plan*; T-03 *Select meals* means liking recipes; ranking is in UC-05-1 and UC-05-2. | 2 |
+| I-23 | Cooking time and ingredient exclusions were in the profile (UC-02-1) but per plan in the FRs. | Dietary exclusions in the profile (FR-02.1, UC-02-1); profile default for the cooking time, overridable per plan (FR-02.2, FR-03, UC-02-2). | 2 |
+| I-24 | UC-05 took the servings from the profile, FR-03 per plan. | UC-05 uses the planning inputs. | 2 |
+| I-25 | UC-04 offered buttons only on desktop, contrary to NFR-12. | Buttons on all devices. | 2 |
+| I-26 | Prices came from a Supermarket API, the catalog, or a `Retailer`. | Catalog prices only: *Recipe catalog* actor in both models, `Retailer` removed. | 2 |
+| I-27 | Different terms for the same concept (recipe/dish/meal, hard filters/dietary exclusions). | Terms of functional.md used in all artifacts. | 2 |
+| I-28 | The NFRs used ISO/IEC 25010:2011, the sources the 2023 edition. | ISO/IEC 25010:2023 used. | 1 |
+| I-29 | Goal model without IDs, with a typo and a reversed refinement link. | IDs listed, typo and link fixed. | 2 |
+| I-30 | The V&V report listed the goal model and use case diagram as missing. | V&V iterations 2 and 3 check both models. | 2 |
+| I-31 | Coarse questions are *Core* in FR-10 but an extension in the PIBA schedule. | Kept *Core*: UC-04 depends on them. | 2 |
+| I-32 | Recipes did not show allergens (EU 1169/2011). | FR-06.1 shows the declared allergens. | 1 |
+| I-33 | Compound requirements were hard to trace and verify. | Split into FR-01.1 – FR-01.5, FR-04.1 – FR-04.2, FR-06.1 – FR-06.3. | 1 |
+| I-34 | Undefined terms (credentials, allergen set, evaluation source, and others). | Terms table in functional.md; terms defined in the FRs. | 1 |
+| I-35 | NFR-02 covered only part of the FR-03 input range; "feasible" was undefined. | Full range; *feasible* defined. | 1 |
+| I-36 | NFRs lacked sub-characteristics; NFR-16 was classified as compatibility; no NFR for credentials and sessions. | Sub-characteristic per NFR; NFR-16 is a constraint; NFR-17 added. | 1 |
+
+---
 
 ## 4. Change log
 
-| Iteration | Date | Change request | Change and reason | Artifacts changed | Responsible | Status |
+| Iteration | Date | Change requests | Change and reason | Artifacts changed | Responsible | Status |
 |---|---|---|---|---|---|---|
-| 0 | 2026-12-04 | – | Traceability model defined. Baseline traces of the existing artifacts recorded, and 30 change requests raised. | traceability-matrix.md | Task 10 | Closed |
-| 1 | 2026-12-04 | I-01 – I-09, I-15, I-20, I-22 – I-24, I-27, I-28, I-31 – I-36 | Functional requirements revised: compound FRs split, FR-04 merged into FR-03, terms defined, account deletion and allergen display added, traces added to every FR. Non-functional requirements aligned with ISO/IEC 25010:2023 and tagged with sub-characteristics; NFR-02 range and *feasible* defined; NFR-09/10 made verifiable; NFR-16 marked as constraint; NFR-17 (credentials and sessions) added. Other artifacts unchanged. | functional.md, non-functional.md, traceability-matrix.md (requirement rows, 3.8) | Tasks 7, 8 | Closed |
+| 0 | 2026-12-04 | – | Traceability model defined; baseline traces of the first artifact versions recorded; change requests I-01 – I-30 raised. | traceability-matrix.md | Task 10 | Closed |
+| 1 | 2026-12-04 | I-01, I-02, I-06, I-08, I-28, I-32 – I-36 | Functional requirements revised: compound FRs split, input validation merged into FR-03, terms defined, account deletion and allergen display added, traces added. Non-functional requirements aligned with ISO/IEC 25010:2023 and tagged with sub-characteristics; NFR-02 range and *feasible* defined; NFR-09/10 made verifiable; NFR-16 marked as constraint; NFR-17 added. | functional.md, non-functional.md, traceability-matrix.md | Tasks 7, 8 | Closed |
+| 2 | 2026-12-07 | I-03 – I-05, I-07, I-09 – I-27, I-29 – I-31 | Models aligned with the requirements: the system generates the plan (I-22); goals QG-04, QG-05, and G-04 *Share recipe data* added, *Sell promoted items* removed; use cases extended (UC-01c, UC-02a, UC-05-1, UC-05-2) and specified with pre- and postconditions; price source unified; IDs renumbered without gaps; traces recomputed. | goal-model.md, goalModel.svg, use-case-diagram.md, use-case-specification-1–3.md, domain-model.md, functional.md, traceability-matrix.md, verification-validation-report.md | Tasks 4–7, 9, 10 | Closed |
