@@ -3,7 +3,7 @@
 |||
 |--|---|
 |ID|UC-05|
-|Name|Select actual meal(s) to shop for
+|Name|Select actual meal(s) from plan
 |Author|Georg Reißner
 |Version|V1.0|
 
@@ -16,6 +16,15 @@
 |Relations to other use cases| Needs UC-04 "Enter meal preferences"
 
 ## Scenarios
+### Conditions
+#### Preconditions
+- User logged in (UC-01)
+- Existing meal plan/list of viable meals (UC-04)
+
+#### Postconditions
+- A list of upcoming meals is stored for the user
+- The shopping list of the user is up to date with all ingredients for the upcoming meals
+
 ### Main scenario
 1. The system presents the user a selectable list of viable meals based on the entered meal preferences (UC-04)
 2. The system annotates all meals with the approximate cooking time and cost for ingredients for the number of portions specified in the user profile

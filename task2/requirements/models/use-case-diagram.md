@@ -18,7 +18,9 @@ systemBoundary ms["MealSwipe"]@{ type: package }:::system
     healthEval("Evaluate recipe health against diet")
     varyMeals("Ensure varying meal plan")
 
-    selectMeal("Select actual meal(s) to shop for")
+    selectMeal("Select actual meal(s) from plan")
+    viewLists("View possible meals and their shopping lists")
+    createList("Create and store shopping list")
 
     viewList("View shopping list")
 
@@ -38,6 +40,9 @@ mealPref ..> : include rankMeals
 rankMeals ..> : include healthEval
 rankMeals ..> : include varyMeals
 
+selectMeal ..> : include viewLists
+selectMeal ..> : include createList
+
 actor User("User")
 actor rc("Recipe catalog")
 actor llm("LLM evaluator")
@@ -52,7 +57,7 @@ User -- viewList
 User -- viewStats
 
 mealPref -- rc
-selectMeal -- sm
+viewLists -- sm
 viewList -- sm
 healthEval -- "Optional" -- llm
 ```
@@ -72,6 +77,8 @@ healthEval -- "Optional" -- llm
 |UC-04-2|Rank meals|
 |UC-04-3|Evaluate recipe health against diet|
 |UC-04-4|Ensure varying meal plan|
-|UC-05|Select actual meal(s) to shop for|
+|UC-05|Select actual meal(s) from plan|
+|UC-05-1|View possible meals and their shopping lists|
+|UC-05-2|Create and store shopping list|
 |UC-06|View shopping list|
 |UC-07|View past planning/stats|

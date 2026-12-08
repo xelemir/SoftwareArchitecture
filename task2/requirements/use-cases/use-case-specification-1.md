@@ -16,6 +16,14 @@
 |Relations to other use cases| Needs UC-03 "Start new meal planning", <br>Includes UC-04-1 "Find matching meals", <br>Includes UC-04-2 "Rank meals"
 
 ## Scenarios
+### Conditions
+#### Preconditions
+- User logged in (UC-01)
+- User filters up to date (UC-02)
+
+#### Postconditions
+- The system has a list of viable meals/recipes that make up the meal plan to suggest
+
 ### Main scenario
 1. The (re)starts the meal planning (UC-03)
 2. The system selects and presents a few categorizing questions that have not been recently asked

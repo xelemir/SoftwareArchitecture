@@ -16,6 +16,14 @@
 |Relations to other use cases| Included by UC-02 "Update user profile"
 
 ## Scenarios
+### Conditions
+#### Preconditions
+- User logged in (UC-01a) or currently registering (UC-01b)
+
+#### Postconditions
+- The filters stored in the user profile are updated and non-conflicting
+- The filters are not too restrictive to not allow any recipes
+
 ### Main scenario
 1. The system presents the user with a list of all possible preference filters
 2. The user selects their animal-product preference (meat, vegetarian, vegan)
