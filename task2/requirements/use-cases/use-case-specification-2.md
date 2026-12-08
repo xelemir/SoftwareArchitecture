@@ -1,19 +1,21 @@
-# Use case UC-05 "Select actual meal(s) to shop for"
+# Use case UC-05 "Generate meal plan"
 ## Metadata
 |||
 |--|---|
 |ID|UC-05|
 |Name|Select actual meal(s) from plan
 |Author|Georg Reißner
-|Version|V1.0|
+|Version|V1.1|
 
 ## Specification
 |||
 |--|---|
 |Actor|User|
-|Goal|(Create) Shopping list|
-|Description|From a list of viable recipes, the user selects the ones to cook, for which the system then creates a shopping list
-|Relations to other use cases| Needs UC-04 "Enter meal preferences"
+|Goal|G-01 Meal plan, G-02 Shopping list (T-02 Create a meal plan, T-04 Create a shopping list)|
+|Description|From the recipes the user liked, the system generates a plan of the requested number of meals and the priced shopping list. The user can save the plan.
+|Relations to other use cases| Needs UC-04 "Enter meal preferences"; Includes UC-05-1 "Rank meal plans"; Followed by UC-06 "View shopping list"
+|Preconditions|The user has liked recipes in the current session (UC-04).
+|Postconditions|The meal plan and its shopping list are shown. If the user saved the plan, it is in the plan history (UC-07).
 
 ## Scenarios
 ### Conditions
@@ -26,16 +28,18 @@
 - The shopping list of the user is up to date with all ingredients for the upcoming meals
 
 ### Main scenario
-1. The system presents the user a selectable list of viable meals based on the entered meal preferences (UC-04)
-2. The system annotates all meals with the approximate cooking time and cost for ingredients for the number of portions specified in the user profile
-3. The user selects as many meals as they intend to shop for
-4. The system aggregates the required ingredients into the shopping list
-
+1. The user requests a meal plan.
+2. The system generates a plan of the requested number of distinct liked recipes, with the requested servings, that satisfies the dietary exclusions, the cooking-time maximum, and the budget. It chooses the best-ranked plan (UC-05-1).
+3. The system shows the plan summary: recipes, servings, cooking times, calorie and protein totals per person, deviation from each active target, and the estimated total cost.
+4. The system derives the shopping list from the plan and prices it (UC-06).
+5. The user saves the plan to the plan history.
 
 ### Alternative scenario
-2a. If the user has some or all ingredients for a recipe in stock, the system respects this in its price calculation and additionally annotates the recipe with the number of ingredients in stock
+3a. The user is unhappy with the plan and returns to UC-04 to like more recipes, or changes the planning inputs (UC-03).
 
-3a. The user is unhappy with the presented choices and returns to meal preference input (UC-04)
+5a. The user does not save the plan.
 
 ### Exception scenario
-2b. If no price data is available for some ingredients, the system annotates the price as not including all ingredients/estimate
+2b. No compliant plan is found. The system names the cause (for example fewer liked recipes than requested meals, or a budget below the cheapest plan) and offers further discovery or changing the inputs.
+
+3b. A price is missing for an ingredient. The system shows a missing-price notice instead of a total and makes no budget claim.

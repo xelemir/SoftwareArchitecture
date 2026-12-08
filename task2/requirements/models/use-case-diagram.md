@@ -14,8 +14,8 @@ systemBoundary ms["MealSwipe"]@{ type: package }:::system
 
     mealPref("Enter meal preferences")
     findMeals("Find matching meals")
-    rankMeals("Rank meals")
-    healthEval("Evaluate recipe health against diet")
+    rankMeals("System ranks meals")
+    healthEval("Evaluate recipe health against targets")
     varyMeals("Ensure varying meal plan")
 
     selectMeal("Select actual meal(s) from plan")
@@ -46,7 +46,7 @@ selectMeal ..> : include createList
 actor User("User")
 actor rc("Recipe catalog")
 actor llm("LLM evaluator")
-actor sm("Supermarket (API)")
+actor pd("Price database")
 
 User -- authorize
 User -- userProfile
@@ -57,8 +57,9 @@ User -- viewList
 User -- viewStats
 
 mealPref -- rc
-viewLists -- sm
-viewList -- sm
+createList -- rc
+viewLists -- pd
+viewList -- pd
 healthEval -- "Optional" -- llm
 ```
 
@@ -68,14 +69,16 @@ healthEval -- "Optional" -- llm
 |UC-01|Authorize|
 |UC-01a|Login|
 |UC-01b|Register new account|
+|UC-01c|Logout|
 |UC-02|Update user profile|
-|UC-02-1|Set hard filter values|
-|UC-02-2|Set user data|
-|UC-03|Start new meal planning|
+|UC-02-1|Set dietary exclusions|
+|UC-02-2|Set profile defaults|
+|UC-02a|Delete account|
+|UC-03|Start new meal planning (enter planning inputs)|
 |UC-04|Enter meal preferences|
 |UC-04-1|Find matching meals|
-|UC-04-2|Rank meals|
-|UC-04-3|Evaluate recipe health against diet|
+|UC-04-2|System ranks meals|
+|UC-04-3|Evaluate recipe health against targets|
 |UC-04-4|Ensure varying meal plan|
 |UC-05|Select actual meal(s) from plan|
 |UC-05-1|View possible meals and their shopping lists|

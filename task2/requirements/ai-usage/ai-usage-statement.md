@@ -1,10 +1,15 @@
 # AI Usage Statement
 
+Following the review by Schmid et al. (Sheet 1, Task 3), we used AI mainly where large amounts of text must be gathered and reconciled, and little for validation, where AI errors must be caught. No personal data was sent to an AI service.
 
-| Task | Usage | Model / Tool | Purpose |
-|---|---|---|---|
-| 5 | None | - | -
-| 6 | None | - | -
-| 7 | High | Claude Code (Claude Opus 5.5) | Gathering and reconciling the functional requirements with all other artifacts: splitting compound FRs, defining terms, adding missing FRs, and adding traces to goals, use cases, and stakeholders. Opus was chosen because this needs the context of many artifacts from different tasks at once and careful reasoning about consistency. |
-| 8 | High | Claude Code (Claude Opus 5.5) | Reconciling the non-functional requirements with the FRs, the PIBA, and ISO/IEC 25010:2023: sub-characteristics, verifiable criteria, and the new NFR-17. Opus was chosen for the same reason as in Task 7. |
-| 10 | High | Claude Code (Claude Opus 5.5) | Drafting the traceability matrix and listing missing/conflicting links between the artifacts. Create issues where artifacts are inconsistent.
+| Task | Usage | Model / Tool | Purpose | Verification |
+|---|---|---|---|---|
+| 2 | Medium | ChatGPT (GPT-6.2) | Supporting the identification of relevant stakeholders, refining stakeholder descriptions and concerns and identifying potential conflicts. | Stakeholder traces checked against goals and requirements in the traceability matrix. |
+| 3 | High | ChatGPT (GPT-6.2) | Supporting the identification of relevant requirements sources, including existing systems, regulations and standards. | Sources used by requirements checked in the V&V report (verification against sources). |
+| 4 | High | ChatGPT (GPT-6.2) | Supporting the identification of domain classes, attributes, and relationships based on stakeholder concerns and requirements, and refining the conceptual UML class diagram and domain glossary. | Checked against the requirements in the V&V report, iterations 1–3. |
+| 5, 6 | Medium | Claude Code (Claude Opus 5.5) | Resolving the conflicts listed in the traceability matrix by aligning the goal model, use cases, and domain model with the requirements. Every change is recorded in the change log of the traceability matrix for review. | Each change recorded and justified in the traceability matrix (section 3, change log); models re-checked in V&V iteration 3. |
+| 7 | High | Claude Code (Claude Opus 5.5) | Gathering and reconciling the functional requirements with all other artifacts: splitting compound FRs, defining terms, adding missing FRs, and adding traces to goals, use cases, and stakeholders. Opus was chosen because this needs the context of many artifacts from different tasks at once and careful reasoning about consistency. | Traces checked by script against the traceability matrix; definitions and facts checked against sources (V&V report). |
+| 8 | High | Claude Code (Claude Opus 5.5) | Reconciling the non-functional requirements with the FRs, the PIBA, and ISO/IEC 25010:2023: sub-characteristics, verifiable criteria, and the new NFR-17. Opus was chosen for the same reason as in Task 7. | ISO/IEC 25010:2023 names and NFR facts checked against sources (V&V report); NFRs reviewed in V&V iterations 1–3. |
+| 9 | Low | ChatGPT (GPT-6.2), Claude Code (Claude Opus 5.5) | Since the main goal of task 9 is to validate potential mistakes or hallucinations from LLMs, this task will mainly be executed by hand without AI assistance. However, AI may be useful to identify first hints towards conflicting or contradicting requirements and models. Human revision is still needed as a major part. Claude Code drafted iteration 3 and the source check from the traceability matrix. | Manual review by the team; the sources in the V&V report must be opened and confirmed by a team member. |
+| 10 | High | Claude Code (Claude Opus 5.5) | Drafting the traceability matrix and listing missing/conflicting links between the artifacts. Create issues where artifacts are inconsistent. | Each change request checked against the affected artifacts; all resolutions recorded in the matrix. |
+| 11 | High | Claude Code (Claude Opus 5.5) | Generating the consolidated requirements-specification.pdf from the Markdown artifacts with a build script, so that the PDF matches the artifacts word for word. | Script check that every FR and NFR ID of the artifacts appears in the PDF; diagrams rendered from the model sources. |
