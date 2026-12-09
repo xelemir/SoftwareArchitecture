@@ -5,7 +5,7 @@
 |ID|UC-04|
 |Name|Enter meal preferences
 |Author|Georg Reißner
-|Version|V1.1|
+|Version|V1.2|
 
 ## Specification
 |||
@@ -14,16 +14,16 @@
 |Goal|G-01 Meal plan (T-01 Enter preferences, T-03 Select meals)|
 |Description|The user narrows the recipes with coarse yes/no questions ("Noodles today?") and then likes or dislikes dish cards. The liked recipes are the input for the meal plan.
 |Relations to other use cases| Needs UC-03 "Start new meal planning"; Includes UC-04-1 "Find matching recipes"; Includes UC-04-2 "Evaluate recipe health against targets"; Followed by UC-05 "Generate meal plan"
-|Preconditions|The user is signed in and has entered the planning inputs (UC-03).
-|Postconditions|The session contains the user's question answers and recipe likes and dislikes.
 
 ## Scenarios
 ### Conditions
 #### Preconditions
 - User logged in (UC-01)
 - User filters up to date (UC-02)
+- Meal planning started (UC-03)
 
 #### Postconditions
+- The session contains the user's question answers and recipe likes and dislikes.
 - The system has a list of viable meals/recipes that make up the meal plan to suggest
 
 ### Main scenario

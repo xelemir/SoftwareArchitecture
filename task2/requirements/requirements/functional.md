@@ -22,25 +22,25 @@ Specified according to IEEE Std 830-1998, section 3.2 (organized by feature). Ea
 ## 1. Accounts and profile
 
 **FR-01.1 — Register account (Core).** The system shall let a user register with an e-mail address that is not yet registered and a password of at least 10 characters. A duplicate e-mail address or an invalid password shall be rejected with a message that names the field and the reason.
-*Trace:* UC-01b · – · EU, REG
+*Trace:* UC-01b · T-05 · EU, REG
 
 **FR-01.2 — Sign in (Core).** The system shall let a registered user sign in with e-mail address and password and establish an authenticated session. A wrong combination shall be rejected without revealing which of the two was wrong.
-*Trace:* UC-01a · – · EU, REG
+*Trace:* UC-01a · T-05 · EU, REG
 
 **FR-01.3 — Sign out (Core).** The system shall let a signed-in user sign out. Afterwards, requests with that session shall be treated as unauthenticated.
-*Trace:* UC-01c · – · EU, REG
+*Trace:* UC-01c · T-05 · EU, REG
 
 **FR-01.4 — Owner-only access (Core).** The system shall allow access to a user's profile, swipe sessions, saved plans, plan history, shopping lists, and gamification progress only to that authenticated user.
-*Trace:* UC-01 · – · EU, HC, DR, REG
+*Trace:* UC-01 · G-05, T-05 · EU, HC, DR, REG
 
 **FR-01.5 — Delete account (Core).** After an explicit confirmation, the system shall delete the authenticated user's account together with the profile, swipe sessions, saved plans, shopping lists, and gamification progress. The deleted credentials shall no longer allow signing in.
-*Trace:* UC-02a · – · REG
+*Trace:* UC-08 · T-05 · REG
 
 **FR-02.1 — Dietary exclusions (Core).** The system shall save, display, and update the user's dietary exclusions: one diet type (no restriction, vegetarian, vegan), any subset of the 14 allergen groups of EU Regulation 1169/2011 Annex II, and any number of catalog ingredients. They shall be restored in later sessions. Medical diets are out of scope.
-*Trace:* UC-02, UC-02-1 · QG-04, T-01 · DR
+*Trace:* UC-02, UC-02-1 · G-05, QG-04, T-01 · DR
 
 **FR-02.2 — Profile defaults (Core).** The system shall save, display, and update the user's default per-meal calorie and protein targets and a default cooking-time maximum, all optional, and restore them in later sessions.
-*Trace:* UC-02, UC-02-2 · QG-02, T-01 · HC
+*Trace:* UC-02, UC-02-2 · G-05, QG-02, T-01 · HC
 
 ## 2. Planning inputs
 

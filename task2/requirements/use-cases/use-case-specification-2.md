@@ -3,9 +3,9 @@
 |||
 |--|---|
 |ID|UC-05|
-|Name|Select actual meal(s) from plan
+|Name|Generate meal plan
 |Author|Georg Reißner
-|Version|V1.1|
+|Version|V1.2|
 
 ## Specification
 |||
@@ -14,18 +14,17 @@
 |Goal|G-01 Meal plan, G-02 Shopping list (T-02 Create a meal plan, T-04 Create a shopping list)|
 |Description|From the recipes the user liked, the system generates a plan of the requested number of meals and the priced shopping list. The user can save the plan.
 |Relations to other use cases| Needs UC-04 "Enter meal preferences"; Includes UC-05-1 "Rank meal plans"; Followed by UC-06 "View shopping list"
-|Preconditions|The user has liked recipes in the current session (UC-04).
-|Postconditions|The meal plan and its shopping list are shown. If the user saved the plan, it is in the plan history (UC-07).
 
 ## Scenarios
 ### Conditions
 #### Preconditions
 - User logged in (UC-01)
-- Existing meal plan/list of viable meals (UC-04)
+- Existing list of viable meals (UC-04)
 
 #### Postconditions
-- A list of upcoming meals is stored for the user
+- A list of upcoming meals is shown to the user
 - The shopping list of the user is up to date with all ingredients for the upcoming meals
+- If the user saved the plan, it is in the plan history (UC-07)
 
 ### Main scenario
 1. The user requests a meal plan.

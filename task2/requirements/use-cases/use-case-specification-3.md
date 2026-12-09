@@ -1,11 +1,11 @@
-# Use case UC-02-1 "Set dietary exclusions"
+# Use case UC-02-1 "Set hard filters (dietary, cooking time, ...)"
 ## Metadata
 |||
 |--|---|
 |ID|UC-02-1|
-|Name|Set dietary exclusions
+|Name|Set hard filters (dietary, cooking time, ...)
 |Author|Georg Reißner
-|Version|V1.1|
+|Version|V1.2|
 
 ## Specification
 |||
@@ -14,7 +14,6 @@
 |Goal|QG-04 Respect dietary restrictions (T-01 Enter preferences)|
 |Description|The user sets the dietary exclusions that the system must always respect when it selects questions, dish cards, and meal plans.
 |Relations to other use cases| Included by UC-02 "Update user profile"
-|Preconditions|The user is signed in.
 |Postconditions|The dietary exclusions are saved and apply to all later questions, dish cards, and plans.
 
 ## Scenarios
@@ -24,7 +23,7 @@
 
 #### Postconditions
 - The filters stored in the user profile are updated and non-conflicting
-- The filters are not too restrictive to not allow any recipes
+- The filters allow at least one recipe to be viable
 
 ### Main scenario
 1. The system shows the current dietary exclusions.
@@ -37,4 +36,4 @@
 4a. The user removes an ingredient from the exclusion list.
 
 ### Exception scenario
-5b. The dietary exclusions leave no eligible recipe. The system saves them and informs the user during discovery (UC-04, exception 5b).
+5b. The dietary exclusions leave no eligible recipe. The system informs the user while saving and during discovery (UC-04, exception 5b).
