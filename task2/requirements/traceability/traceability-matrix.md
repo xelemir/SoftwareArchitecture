@@ -38,23 +38,25 @@ IDs as defined in [goal-model.md](../models/goal-model.md) (I-29).
 | G-01 | Meal plan | Goal | User | AND-refines G-02; AND-refined by T-03 |
 | G-02 | Shopping list | Goal | User | AND-refines G-03; *helps* QG-03 |
 | G-03 | Shopping planning | Goal | User | Root goal |
-| G-04 | Share recipe data | Goal | Recipe catalog | Dependee of "Item prices" (T-04) |
+| G-04 | Provide recipe data | Goal | Recipe catalog | Dependee of "Ingredients/Preparation" (T-02) |
+| G-05 | User accounts | Goal | MealSwipe | Depends on T-05 for "User data" |
 | QG-01 | Easy/Enjoyable meal selection | Quality | User | – |
 | QG-02 | Provide varying/healthy meal plan | Quality | MealSwipe | – |
 | QG-03 | Reduce meal planning time | Quality | User | – |
 | QG-04 | Respect dietary restrictions | Quality | MealSwipe | – |
 | QG-05 | Stay within budget | Quality | MealSwipe | – |
 | T-01 | Enter preferences | Task | User | *helps* QG-01 |
-| T-02 | Create a meal plan | Task | MealSwipe | *makes* QG-02 and QG-04 |
+| T-02 | Create a meal plan | Task | MealSwipe | *makes* QG-02 and QG-04; depends on G-04 for "Ingredients/Preparation" |
 | T-03 | Select meals (by liking recipes) | Task | User | AND-refines G-01; *hurts* QG-03 |
-| T-04 | Create a shopping list | Task | MealSwipe | *helps* QG-05; depends on G-04 for "Item prices" |
+| T-04 | Create a shopping list | Task | MealSwipe | *helps* QG-05 |
+| T-05 | Register/Login | Task | User | Dependee of "User data" (G-05) |
 
 ### 1.4 Use cases
 
 | ID | Use case | Spec |
 |---|---|---|
 | UC-01 / 01a / 01b / 01c | Authorize / Login / Register new account / Logout | – |
-| UC-02 / 02a | Update user profile / Delete account | – |
+| UC-02 | Update user profile | – |
 | UC-02-1 | Set hard filters (dietary, cooking time, ...) | [Spec 3](../use-cases/use-case-specification-3.md) |
 | UC-02-2 | Set profile defaults | – |
 | UC-03 | Start new meal planning | – |
@@ -66,6 +68,7 @@ IDs as defined in [goal-model.md](../models/goal-model.md) (I-29).
 | UC-05-2 | Ensure varying meal plan | – |
 | UC-06 | View shopping list | – |
 | UC-07 | View past planning/stats | – |
+| UC-08 | Delete account | – |
 
 ### 1.5 Stakeholders
 
@@ -97,11 +100,11 @@ State after iteration 2.
 
 | Req | G-01 | G-02 | G-03 | G-04 | G-05 | QG-01 | QG-02 | QG-03 | QG-04 | QG-05 | T-01 | T-02 | T-03 | T-04 | T-05 | UC-01 | UC-02 | UC-02-1 | UC-02-2 | UC-03 | UC-04 | UC-04-1 | UC-04-2 | UC-05 | UC-05-1 | UC-05-2 | UC-06 | UC-07 | UC-08 | Goal? | UC? | Stakeholders | Related issues (closed) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **FR-01.1** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | – | ✓ | EU, REG | I-10, I-33, I-34 |
-| **FR-01.2** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | – | ✓ | EU, REG | I-10, I-33 |
-| **FR-01.3** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | – | ✓ | EU, REG | I-10, I-15, I-33 |
+| **FR-01.1** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, REG | I-10, I-33, I-34 |
+| **FR-01.2** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, REG | I-10, I-33 |
+| **FR-01.3** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, REG | I-10, I-15, I-33 |
 | **FR-01.4** |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  | ~ | ~ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ~ | EU, HC, DR, REG | I-10, I-33 |
-| **FR-01.5** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | – | ✓ | REG | I-10, I-20 |
+| **FR-01.5** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | REG | I-10, I-20 |
 | **FR-02.1** |  |  |  |  | ~ |  |  |  | ✓ |  | ✓ |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | DR | I-23, I-34 |
 | **FR-02.2** |  |  |  |  | ~ |  | ✓ |  |  |  | ✓ |  |  |  |  |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | HC | I-23 |
 | **FR-03** | ✓ |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, HC, BC | I-01, I-14, I-23, I-24 |
@@ -144,8 +147,8 @@ State after iteration 2.
 | **NFR-14** |  |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  |  |  |  |  | ✓ | ✓ | DR | I-11 |
 | **NFR-15** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | S | – | DEV, PM | I-10 |
 | **NFR-16** |  |  |  | ~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ~ |  |  |  |  |  |  |  |  | ✓ | ~ | EXT | I-10, I-21, I-36 |
-| **NFR-17** |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | S | ✓ | EU, REG | I-10, I-36 |
-| **Σ traces** | **5** | **2** | 0 (via G-02) | **4** | **5** | **10** | **7** | **5** | **6** | **5** | **7** | **2** | **2** | **2** | **6** | **10** | **7** | **3** | **2** | **1** | **12** | **4** | **9** | **13** | **3** | **2** | **7** | **4** | **1** |  |  |  |  |
+| **NFR-17** |  |  |  |  | ~ |  |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | EU, REG | I-10, I-36 |
+| **Σ traces** | **5** | **2** | 0 (via G-02) | **4** | **5** | **10** | **7** | **5** | **6** | **5** | **7** | **2** | **2** | **2** | **6** | **10** | **6** | **3** | **2** | **1** | **12** | **4** | **9** | **13** | **3** | **2** | **7** | **4** | **1** |  |  |  |  |
 
 ---
 
@@ -201,3 +204,4 @@ All change requests are closed.
 | 0 | 2026-12-04 | – | Traceability model defined; baseline traces of the first artifact versions recorded; change requests I-01 – I-30 raised. | traceability-matrix.md | Task 10 | Closed |
 | 1 | 2026-12-04 | I-01, I-02, I-06, I-08, I-28, I-32 – I-36 | Functional requirements revised: compound FRs split, input validation merged into FR-03, terms defined, account deletion and allergen display added, traces added. Non-functional requirements aligned with ISO/IEC 25010:2023 and tagged with sub-characteristics; NFR-02 range and *feasible* defined; NFR-09/10 made verifiable; NFR-16 marked as constraint; NFR-17 added. | functional.md, non-functional.md, traceability-matrix.md | Tasks 7, 8 | Closed |
 | 2 | 2026-12-07 | I-03 – I-05, I-07, I-09 – I-27, I-29 – I-31 | Models aligned with the requirements: the system generates the plan (I-22); goals QG-04, QG-05, and G-04 *Share recipe data* added, *Sell promoted items* removed; use cases extended (UC-01c, UC-08, UC-05-1, UC-05-2) and specified with pre- and postconditions; price source unified; IDs renumbered without gaps; traces recomputed. | goal-model.md, goalModel.svg, use-case-diagram.md, use-case-specification-1–3.md, domain-model.md, functional.md, traceability-matrix.md, verification-validation-report.md | Tasks 4–7, 9, 10 | Closed |
+| 3 | 2026-12-09 | I-10, I-20 | Account goals added to the goal model: G-05 *User accounts* and T-05 *Register/Login* now trace the account requirements (FR-01.1 – FR-02.2, NFR-07, NFR-17). *Delete account* became a separate use case (UC-08). G-04 renamed *Provide recipe data* and linked to T-02. Pre- and postconditions of the use case specifications rewritten as lists. Tables 1.3 and 1.4 and Σ recomputed. | goal-model.md, goalModel.svg, use-case-diagram.md, use-case-specification-1–3.md, functional.md, non-functional.md, traceability-matrix.md, requirements-specification.pdf | Tasks 5, 6, 10, 11 | Closed |

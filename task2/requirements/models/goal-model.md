@@ -13,14 +13,14 @@
 |G-02|Shopping list|User|
 |G-03|Shopping planning|User|
 |G-04|Provide recipe data|Recipe catalog|
-|G-05|User account|MealSwipe|
+|G-05|User accounts|MealSwipe|
 |QG-01|Easy/enjoyable meal selection|User|
-|QG-02|Provide varying/healthy meal plan|User|
+|QG-02|Provide varying/healthy meal plan|MealSwipe|
 |QG-03|Reduce meal planning time|User|
 |QG-04|Respect dietary restrictions|MealSwipe|
 |QG-05|Stay within budget|MealSwipe|
 |T-01|Enter preferences|User|
-|T-02|Create a meal plan|
+|T-02|Create a meal plan|MealSwipe|
 |T-03|Select meals|User|
 |T-04|Create a shopping list|MealSwipe|
 |T-05|Register/Login|User|

@@ -14,7 +14,6 @@
 |Goal|QG-04 Respect dietary restrictions (T-01 Enter preferences)|
 |Description|The user sets the dietary exclusions that the system must always respect when it selects questions, dish cards, and meal plans.
 |Relations to other use cases| Included by UC-02 "Update user profile"
-|Postconditions|The dietary exclusions are saved and apply to all later questions, dish cards, and plans.
 
 ## Scenarios
 ### Conditions
@@ -23,7 +22,7 @@
 
 #### Postconditions
 - The filters stored in the user profile are updated and non-conflicting
-- The filters allow at least one recipe to be viable
+- If the filters leave no eligible recipe, the user has been informed (exception 5b)
 
 ### Main scenario
 1. The system shows the current dietary exclusions.

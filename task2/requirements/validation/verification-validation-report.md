@@ -60,7 +60,7 @@ The models were checked again against the requirements, this time row by row wit
 - Goal model: no goal for dietary safety and budget (I-11); goal *Sell promoted items* had no requirement (I-17); typo and reversed refinement link (I-29).
 - Price source: Supermarket (API), catalog prices, and `Retailer` named the same concept differently across the models (I-26).
 
-All points were resolved (traceability matrix, section 3.9). Result:
+All points were resolved (traceability matrix, section 3). Result:
 
 #### Functional and Non-functional Requirements
 - Traces updated to the revised models; every FR traces to a use case ✔️
@@ -70,6 +70,7 @@ All points were resolved (traceability matrix, section 3.9). Result:
 
 #### Goal Model
 - Consistent with Requirements ✔️ (every goal is realized by at least one requirement; G-03 through G-02)
+- Account goals G-05 *User accounts* and T-05 *Register/Login* added afterwards (change log, iteration 3); realized by FR-01.1 – FR-02.2, NFR-07, and NFR-17 ✔️
 
 #### Use Case Diagram and Specifications
 - Consistent with Requirements ✔️ (every use case is realized by at least one requirement)

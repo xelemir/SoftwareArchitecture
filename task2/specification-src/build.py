@@ -157,6 +157,14 @@ def nonfunctional():
 
 # ---------------------------------------------------------------- use cases
 
+def conditions(text, meta, key):
+    """Pre-/postconditions: a '#### <key>' bullet list or a table row."""
+    m = re.search(r"#### " + key + r"\n(.*?)(?=\n#|\Z)", text, re.S)
+    if m:
+        return [re.sub(r"^[-*]\s*", "", l.strip()) for l in m.group(1).splitlines() if l.strip()]
+    return [meta[key]] if meta.get(key) else []
+
+
 def use_cases():
     out = []
     for f in sorted((REQ / "use-cases").glob("use-case-specification-*.md")):
@@ -166,8 +174,8 @@ def use_cases():
                 ("Actor", meta.get("Actor", "")), ("Goal", meta.get("Goal", "")),
                 ("Description", meta.get("Description", "")),
                 ("Relations", meta.get("Relations to other use cases", "")),
-                ("Preconditions", meta.get("Preconditions", "")),
-                ("Postconditions", meta.get("Postconditions", ""))]
+                ("Preconditions", conditions(text, meta, "Preconditions")),
+                ("Postconditions", conditions(text, meta, "Postconditions"))]
         for label, key in (("Main scenario", "Main scenario"),
                            ("Alternatives", "Alternative scenario"),
                            ("Exceptions", "Exception scenario")):
@@ -216,9 +224,6 @@ def traceability():
                     res.append(head[i] + " (conflict)")
             return ", ".join(res) or "none"
 
-        if "retired" in r[-1]:
-            out.append(f"{esc(rid)} & \\multicolumn{{3}}{{l}}{{Retired, merged into FR-03}} \\\\")
-            continue
         out.append(f"{esc(rid)} & {esc(cells(gi))} & {esc(cells(ui))} & {esc(r[st])} \\\\")
     return "\n".join(out), uncovered
 
@@ -228,12 +233,14 @@ def traceability():
 def goal_rows():
     text = (REQ / "models/goal-model.md").read_text()
     rows = [c for c in table_rows(text.split("## Goal Model piStar Code")[0])][1:]
-    return "\n".join(f"{esc(c[0])} & {md(c[1])} & {esc(c[2])} \\\\" for c in rows if "Retired" not in c[1])
+    for c in rows:
+        assert len(c) >= 3 and c[2], f"goal-model.md: {c[0]} has no actor"
+    return "\n".join(f"{esc(c[0])} & {md(c[1])} & {esc(c[2])} \\\\" for c in rows)
 
 
 def uc_rows():
     text = (REQ / "models/use-case-diagram.md").read_text()
-    rows = [c for c in list(table_rows(text.split("## List of use cases")[1]))[1:] if "Retired" not in c[1]]
+    rows = [c for c in list(table_rows(text.split("## List of use cases")[1]))[1:]]
     half = (len(rows) + 1) // 2
     out = []
     for i in range(half):

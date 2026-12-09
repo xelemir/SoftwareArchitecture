@@ -20,7 +20,6 @@
 #### Preconditions
 - User logged in (UC-01)
 - User filters up to date (UC-02)
-- Meal planning started (UC-03)
 
 #### Postconditions
 - The session contains the user's question answers and recipe likes and dislikes.
